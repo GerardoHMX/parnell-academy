@@ -12,7 +12,7 @@ export const CONFIG = {
 
   // Dirección de la aplicación web de la hoja de Google (termina en /exec).
   // Mientras esté vacía, la web usa src/datos.js y el formulario abre el correo del visitante.
-  enlaceGoogle: '',
+  enlaceGoogle: 'https://script.google.com/macros/s/AKfycbyIqG5UcOMeP5Tck_wFW_NsyEfMDBJoEbjddRh4R64L-nEPqUuA7evsydpU8jZ7VQwQ/exec',
 
   // Datos legales. Obligatorios antes de publicar.
   razonSocial: '',
