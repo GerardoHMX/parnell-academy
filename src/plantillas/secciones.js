@@ -1,0 +1,172 @@
+import * as ico from '../js/iconos.js';
+import * as listas from '../js/listas.js';
+import { CONFIG } from '../config.js';
+import { DATOS } from '../datos.js';
+import { TEL, wa, ilus, profesora, h2, h3, boton, redes, compartir, seccion } from './piezas.js';
+
+const AVISO = 'data-ejemplo class="text-gris"';
+const CABECERA = 'flex flex-wrap items-end justify-between gap-x-10 gap-y-2.5';
+
+export const portada = (t) => `<section id="inicio" style="background:linear-gradient(180deg,#fff calc(100% - 80px),color-mix(in srgb,#fff,var(--color-amarillo-claro)) 100%)">
+<div class="mx-auto grid max-w-[1200px] gap-11 px-6 pt-8 pb-10 lg:grid-cols-[minmax(0,1.09fr)_minmax(0,1fr)] lg:items-center lg:gap-7">
+  <div class="flex flex-col gap-6.5">
+    <h1 class="font-titulo text-portada">${t.portada.h1}</h1>
+    <p class="max-w-[30em] text-gris">${t.portada.texto}</p>
+    <div class="flex flex-wrap gap-x-2.5 gap-y-4.5">
+      ${boton('#formulario', t.botones.prueba, '', 'bg-amarillo')}
+      ${boton(wa(), 'WhatsApp', ico.whatsapp())}
+      ${boton(TEL, CONFIG.telefono.visible, ico.telefono)}
+    </div>
+  </div>
+  <div class="flex items-end justify-center gap-[4%] xl:-mr-10"><div class="w-[70%]">${ilus('logo-grande')}</div>${profesora('saluda', 'w-[24%] max-w-[170px]', true)}</div>
+</div></section>`;
+
+export const cursos = (t) => seccion({ id: 'cursos', fondo: 'amarillo' }, `<div class="flex flex-col gap-11">
+  ${h2(t.cursos.h2)}
+  <ul class="grid gap-x-8 gap-y-7.5 md:grid-cols-2 md:gap-y-11 lg:grid-cols-3">
+    ${t.cursos.lista.map(([dibujo, nombre, para, texto]) => `<li class="grid grid-cols-[112px_minmax(0,1fr)] content-start items-start gap-4 md:grid-cols-1">
+      ${ilus(`cuaderno-${dibujo}`)}
+      <div class="flex flex-col gap-1.5">${h3(nombre)}<p class="leading-normal text-gris"><strong class="text-tinta">${para}.</strong> ${texto}</p></div>
+    </li>`).join('')}
+  </ul>
+  ${compartir(t.cursos.comparte, t.cursos.mensaje, t, '#cursos')}
+</div>`);
+
+export const metodo = (t) => seccion({ id: 'metodo', antes: 'amarillo', despues: 'turquesa' }, `<div class="grid gap-11 lg:grid-cols-2 lg:items-center lg:gap-16">
+  <div class="mx-auto w-full max-w-[440px]">${ilus('libro')}</div>
+  <div class="flex flex-col gap-6">
+    ${h2(t.metodo.h2)}
+    <p class="max-w-[34em] text-gris">${t.metodo.texto}</p>
+    <ul class="flex flex-col gap-3.5">${t.metodo.puntos.map(([a, b]) => `<li class="leading-normal"><strong>${a}</strong> ${b}</li>`).join('')}</ul>
+  </div>
+</div>`);
+
+const LAPICES = [['bg-amarillo', 90], ['bg-white', 70], ['bg-turquesa-medio', 80], ['bg-amarillo', 74], ['bg-white', 86], ['bg-turquesa-medio', 76], ['bg-amarillo', 100]];
+const lapiz = (nombre, [color, ancho]) => `<li class="flex h-14.5 min-w-[min(290px,100%)]" style="width:${ancho}%">
+  <span class="flex-[0_0_24px] rounded-l-xl border-4 border-r-0 border-tinta bg-rosa"></span>
+  <span class="flex min-w-0 flex-1 items-center border-4 border-r-0 border-tinta px-3.5 font-titulo text-sub whitespace-nowrap ${color}">${nombre}</span>
+  <svg aria-hidden="true" width="60" height="58" viewBox="0 0 60 58" class="flex-none"><path d="M0 2L56 29L0 56Z" fill="#ffe7c2" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M38 20L56 29L38 38Z" fill="#111"/></svg>
+</li>`;
+
+export const deberes = (t) => seccion({ id: 'deberes', fondo: 'turquesa' }, `<div class="grid gap-11 lg:grid-cols-2 lg:items-center lg:gap-16">
+  <div class="flex flex-col items-start gap-6">
+    ${h2(t.deberes.h2)}
+    <p class="max-w-[34em]">${t.deberes.texto}</p>
+    ${boton(wa(t.deberes.mensaje), t.botones.club, ico.whatsapp())}
+    ${profesora('corrige', 'mt-3 w-full max-w-[330px]')}
+  </div>
+  <div class="flex flex-col gap-6.5">
+    <ul class="flex flex-col gap-3.5">${t.deberes.asignaturas.map((a, i) => lapiz(a, LAPICES[i])).join('')}</ul>
+    <p class="max-w-[34em]">${t.deberes.psico}</p>
+  </div>
+</div>`);
+
+export const horarios = (t) => seccion({ id: 'horarios', antes: 'turquesa', cuadricula: true }, `<div class="flex flex-col gap-9">
+  <div class="${CABECERA}">${h2(t.horarios.h2)}<p ${AVISO}>${t.horarios.ejemplo}</p></div>
+  <ul data-lista="horarios" class="grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] gap-5.5">${listas.horarios(DATOS.horarios, t.listas)}</ul>
+  <div class="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-16">
+    <div class="flex flex-col gap-5.5"><p class="max-w-[34em] text-gris">${t.horarios.texto}</p>${compartir(t.horarios.comparte, t.horarios.mensaje, t, '#horarios')}</div>
+    <div class="mx-auto w-full max-w-[400px]">${ilus('lapiz-goma')}</div>
+  </div>
+</div>`);
+
+export const precios = (t) => seccion({ id: 'precios', despues: 'amarillo', clase: 'pt-12 pb-[clamp(54px,5.6vw,72px)]' }, `<div class="grid gap-11 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
+  <div class="flex flex-col gap-5.5">
+    ${h2(t.precios.h2)}
+    <p data-lista="ahorro" class="max-w-[34em] text-gris">${listas.ahorro(DATOS.precios, t.listas)}</p>
+    <div class="w-[58%] max-w-[250px]">${ilus('calculadora')}</div>
+  </div>
+  <div class="flex flex-col gap-8">
+    <table class="w-full border-collapse border-b-2 border-tinta">
+      <thead><tr><th scope="col" class="py-2.5 text-left">${t.precios.grupo}</th><th scope="col" class="py-2.5 pl-4 text-right whitespace-nowrap">${t.precios.mes}</th><th scope="col" class="py-2.5 pl-4 text-right whitespace-nowrap">${t.precios.trimestre}</th></tr></thead>
+      <tbody data-lista="grupo">${listas.preciosGrupo(DATOS.precios, t.listas)}</tbody>
+    </table>
+    <ul data-lista="sueltos" class="border-b-2 border-tinta">${listas.preciosSueltos(DATOS.precios, t.listas)}</ul>
+  </div>
+</div>
+<div class="mt-10 flex flex-col gap-3.5">
+  ${h3(t.precios.condiciones)}
+  <ul class="grid gap-3.5 lg:grid-cols-3">${t.precios.lista.map((x) => `<li class="rounded-[14px] bg-amarillo-claro px-5 py-4.5 leading-normal">${x}</li>`).join('')}</ul>
+</div>`);
+
+const bloqueFechas = (titulo, tipo, t) => `<div class="flex flex-col gap-3.5">${h3(titulo)}<ul data-lista="${tipo}" class="border-b-3 border-tinta">${listas.fechas(DATOS.fechas, tipo, t.listas)}</ul></div>`;
+export const fechas = (t) => seccion({ id: 'fechas', fondo: 'amarillo' }, `<div class="grid gap-11 lg:grid-cols-[minmax(0,1fr)_190px] lg:items-center lg:gap-14">
+  <div class="flex flex-col gap-9">
+    <div class="${CABECERA}">${h2(t.fechas.h2)}<p ${AVISO}>${t.fechas.ejemplo}</p></div>
+    ${bloqueFechas(t.fechas.matricula, 'matr', t)}
+    ${bloqueFechas(t.fechas.examenes, 'exam', t)}
+  </div>
+  <div class="hidden lg:block">${profesora('avisa', 'w-full max-w-[190px]')}</div>
+</div>`);
+
+const REJILLA = 'grid-cols-[1.25fr_repeat(6,minmax(0,1fr))]';
+export const niveles = (t) => seccion({ id: 'niveles', antes: 'amarillo', despues: 'turquesa', cuadricula: true }, `<div class="flex flex-col gap-10">
+  <div class="flex flex-col gap-3.5">${h2(t.niveles.h2)}<p class="max-w-[34em]">${t.niveles.texto}</p></div>
+  <div>
+    <div aria-hidden="true" class="grid ${REJILLA} items-end gap-2 px-2">${profesora('camina', '-mb-1 w-full max-w-[128px]')}${[1, 2, 3, 4, 5, 6].map((n) => `<div class="max-w-[84px]">${ilus(`nivel-${n}`)}</div>`).join('')}</div>
+    <div aria-hidden="true" class="regla"></div>
+    <ol class="mt-5 grid gap-3 lg:grid-cols-[1.25fr_repeat(6,minmax(0,1fr))] lg:gap-2 lg:px-2">
+      <li aria-hidden="true" class="hidden lg:block"></li>
+      ${t.niveles.lista.map(([n, d]) => `<li class="flex items-baseline gap-3.5 lg:flex-col lg:gap-1"><strong class="font-titulo text-sub">${n}</strong><span class="leading-[1.4]">${d}</span></li>`).join('')}
+    </ol>
+  </div>
+</div>`);
+
+export const formulario = (t) => {
+  const f = t.formulario;
+  return seccion({ id: 'formulario', fondo: 'turquesa', despues: 'amarillo' }, `<div class="grid gap-11 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+  <div class="flex flex-col gap-6">
+    ${h2(f.h2)}
+    <p class="max-w-[34em]">${f.texto}</p>
+    <div class="flex items-end gap-6">
+      ${profesora('telefono', 'w-[44%] max-w-[200px]')}
+      <div class="flex flex-col items-start gap-4.5 pb-3"><strong>${f.hablar}</strong>${boton(TEL, t.botones.llamar, ico.telefono)}${boton(wa(), 'WhatsApp', ico.whatsapp())}</div>
+    </div>
+  </div>
+  <form data-formulario class="flex flex-col gap-4.5 rounded-[18px] border-4 border-tinta bg-white px-6.5 py-7 shadow-[0_9px_0_var(--color-tinta)]">
+    <fieldset><legend class="font-bold">${f.necesitas}</legend><div class="flex flex-wrap gap-x-5.5 pt-1">
+      ${f.motivos.map((m, i) => `<label class="flex min-h-11 items-center gap-2.5"><input type="radio" name="motivo" value="${m}"${i ? '' : ' checked'} class="size-5.5 accent-magenta">${m}</label>`).join('')}
+    </div></fieldset>
+    <label class="flex flex-col gap-1.5 font-bold">${f.nombre}<input name="nombre" required maxlength="80" autocomplete="name" class="campo"></label>
+    <label class="flex flex-col gap-1.5 font-bold">${f.telefono}<input name="telefono" type="tel" required maxlength="25" pattern="[0-9+\\(\\)\\s.\\-]{9,25}" autocomplete="tel" class="campo"></label>
+    <label class="flex flex-col gap-1.5 font-bold">${f.interes}<select name="interes" class="campo">${f.cursos.map((c) => `<option>${c}</option>`).join('')}</select></label>
+    <label class="flex flex-col gap-1.5 font-bold">${f.mensaje}<textarea name="mensaje" rows="3" maxlength="1500" class="campo"></textarea></label>
+    <label class="hidden" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
+    <div class="flex items-start gap-3"><input id="acepto" type="checkbox" name="acepto" required class="mt-0.5 size-5.5 flex-none accent-magenta"><label for="acepto" class="leading-normal">${f.acepto}</label></div>
+    <button type="submit" class="boton bg-amarillo">${f.enviar}</button>
+    <p data-estado role="status" class="font-bold leading-normal empty:hidden"></p>
+  </form>
+</div>`);
+};
+
+export const nosotros = (t) => seccion({ id: 'nosotros', fondo: 'amarillo', antes: 'turquesa' }, `<div class="flex flex-col gap-10">
+  <div class="grid gap-11 lg:grid-cols-2 lg:items-center lg:gap-16">
+    <div class="flex flex-col gap-6">${h2(t.nosotros.h2)}${t.nosotros.parrafos.map((x) => `<p class="max-w-[34em]">${x}</p>`).join('')}</div>
+    ${profesora('portatil', 'mx-auto w-full max-w-[340px]')}
+  </div>
+  <div class="flex flex-col gap-3.5">
+    ${h3(t.nosotros.equipo)}
+    <ul class="grid gap-3.5 lg:grid-cols-3">${t.nosotros.personas.map(([n, c]) => `<li class="rounded-2xl border-3 border-tinta bg-white px-5 py-4.5"><strong class="mb-2.5 block border-b-3 border-dotted border-tinta pb-2 font-titulo text-sub">${n}</strong>${c}</li>`).join('')}</ul>
+  </div>
+</div>`);
+
+export const contacto = (t) => {
+  const lugar = encodeURIComponent(CONFIG.mapa);
+  return seccion({ id: 'contacto', antes: 'amarillo', clase: 'pt-[clamp(54px,5.6vw,72px)] pb-10' }, `<div class="grid gap-11 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
+  <div class="flex flex-col items-start gap-6">
+    ${h2(t.contacto.h2)}
+    <address class="not-italic">${CONFIG.direccion.join('<br>')}</address>
+    ${boton(`https://www.google.com/maps/search/?api=1&amp;query=${lugar}`, t.botones.llegar, ico.lugar, 'bg-amarillo')}
+    <div class="flex flex-col items-start">
+      <a href="${TEL}" class="py-2">${t.botones.telefono} ${CONFIG.telefono.visible}</a>
+      <a href="${wa()}" class="py-2">WhatsApp ${CONFIG.whatsapp.visible}</a>
+      <a href="mailto:${CONFIG.correo}" class="py-2">${CONFIG.correo}</a>
+    </div>
+    <div class="flex flex-col gap-2"><strong>${t.contacto.siguenos}</strong><span class="flex gap-2.5">${redes()}</span></div>
+  </div>
+  <div data-mapa="https://www.google.com/maps?q=${lugar}&amp;hl=${t.idioma}&amp;z=16&amp;output=embed" data-titulo="${t.contacto.tituloMapa}" class="relative min-h-[440px] overflow-hidden rounded-[18px] border-3 border-tinta">
+    <div aria-hidden="true" class="absolute inset-0 [&>svg]:size-full">${ilus('mapa')}</div>
+    <div class="absolute inset-x-0 bottom-0 flex flex-wrap items-center gap-x-5 gap-y-3 border-t-3 border-tinta bg-white p-4"><button type="button" class="boton">${ico.lugar}${t.contacto.verMapa}</button><span class="flex-1 basis-[220px] leading-snug">${t.contacto.aviso}</span></div>
+  </div>
+</div>`);
+};

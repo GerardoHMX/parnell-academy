@@ -1,0 +1,17 @@
+{
+  "name": "parnell-academy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sitio web de Parnell Academy, La Cala de Mijas",
+  "scripts": {
+    "build": "node construir.mjs",
+    "start": "node construir.mjs && node servidor.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/baloo-2": "^5.3.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
