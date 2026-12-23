@@ -1,9 +1,10 @@
+import './compartir.js';
 import * as listas from './listas.js';
 
 // Menú del móvil: se cierra al elegir una sección, con Escape o al pulsar fuera.
 const menus = document.querySelectorAll('[data-menu]');
 const cierra = () => menus.forEach((m) => (m.open = false));
-document.addEventListener('click', (e) => menus.forEach((m) => (!m.contains(e.target) || e.target.closest('nav a')) && (m.open = false)));
+document.addEventListener('click', (e) => menus.forEach((m) => (!m.contains(e.target) || e.target.closest('a, [data-fondo]')) && (m.open = false)));
 document.addEventListener('keydown', (e) => e.key === 'Escape' && cierra());
 
 const textos = document.getElementById('textos');
@@ -43,18 +44,13 @@ function portada(t) {
       .catch((e) => console.warn('Hoja de Google no disponible; se muestran los últimos datos.', e));
   }
 
-  // «Reservar», «Prepararlo» y «Pedir plaza» rellenan el formulario; «Compartir» usa el menú del teléfono si existe.
+  // «Reservar», «Prepararlo» y «Pedir plaza» rellenan el formulario.
   const f = $('[data-formulario]');
   document.addEventListener('click', (e) => {
     const interes = e.target.closest('[data-interes]');
     if (interes) {
       f.motivo[1].checked = true;
       f.mensaje.value = `${t.meInteresa} ${interes.dataset.interes}`;
-    }
-    const comparte = e.target.closest('[data-compartir]');
-    if (comparte && navigator.share) {
-      e.preventDefault();
-      navigator.share({ title: 'Parnell Academy', text: comparte.dataset.compartir, url: t.web }).catch(() => {});
     }
   });
 
@@ -83,16 +79,5 @@ function portada(t) {
     } finally {
       boton.disabled = false;
     }
-  });
-
-  // El mapa de Google solo se carga cuando el visitante lo pide
-  const mapa = $('[data-mapa]');
-  mapa.querySelector('button').addEventListener('click', () => {
-    const marco = document.createElement('iframe');
-    marco.src = mapa.dataset.mapa;
-    marco.title = mapa.dataset.titulo;
-    marco.className = 'absolute inset-0 size-full';
-    mapa.replaceChildren(marco);
-    marco.focus();
   });
 }

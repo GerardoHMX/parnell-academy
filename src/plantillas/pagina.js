@@ -1,8 +1,9 @@
 import * as ico from '../js/iconos.js';
 import { CONFIG } from '../config.js';
-import { TEL, wa, h3, redes, compartir } from './piezas.js';
+import { TEL, wa, h3, boton, redes, compartir, opciones } from './piezas.js';
 
 const NAV = ['cursos', 'deberes', 'horarios', 'precios', 'fechas', 'nosotros', 'contacto'];
+const ICONOS = { cursos: 'libro', deberes: 'lapiz', horarios: 'reloj', precios: 'etiqueta', fechas: 'calendario', nosotros: 'personas', contacto: 'lugar' };
 
 // `rutas` son las direcciones de esta misma página en cada idioma.
 const idiomas = (t, rutas) => `<span role="group" aria-label="${t.menu.idioma}" class="inline-flex overflow-hidden rounded-xl border-3 border-tinta">
@@ -11,14 +12,21 @@ ${[['es', 'ES', 'Español'], ['en', 'EN', 'English']].map(([i, corto, largo]) =>
 function cabecera(t, rutas) {
   const inicio = t.idioma === 'en' ? '/en/' : '/';
   const enlaces = NAV.map((n) => `<a href="${inicio}#${n}" class="py-2.5 no-underline">${t.menu[n]}</a>`).join('');
-  return `<header class="relative mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-3.5 gap-y-3 px-6 py-4.5">
-  <a href="${inicio}" aria-label="${t.menu.inicio}" class="flex items-center gap-3"><img src="/img/simbolo.svg" alt="" width="54" height="58" class="h-14.5 w-auto"><img src="/img/texto-horizontal.svg" alt="" width="250" height="19" class="h-auto w-[clamp(170px,48vw,250px)]"></a>
+  const enlacesMenu = NAV.map((n, i) => `<a href="${inicio}#${n}" class="menu-enlace"><span class="menu-icono ${i % 2 ? 'bg-turquesa-medio' : 'bg-amarillo'}">${ico[ICONOS[n]]}</span><span class="flex-1">${t.menu[n]}</span>${ico.flecha}</a>`).join('');
+  return `<header class="cabecera sticky top-0 z-20 bg-white"><div class="relative mx-auto flex max-w-[1200px] items-center justify-between gap-x-3.5 px-6 py-2.5">
+  <a href="${inicio}" aria-label="${t.menu.inicio}" class="flex items-center gap-3"><img src="/img/simbolo.svg" alt="" width="54" height="58" class="h-11 w-auto md:h-14.5"><img src="/img/texto-horizontal.svg" alt="" width="250" height="19" class="h-auto w-[clamp(140px,46vw,250px)]"></a>
   <nav aria-label="${t.menu.principal}" class="hidden items-center gap-3.5 whitespace-nowrap xl:flex">${enlaces}</nav>
-  <div class="hidden items-center gap-2.5 md:flex">${redes()}${idiomas(t, rutas)}<details data-menu class="group xl:hidden"><summary class="flex min-h-12 list-none items-center gap-2 rounded-xl border-3 border-tinta px-3 font-bold [&::-webkit-details-marker]:hidden">${ico.menu}${t.menu.abrir}</summary>
-    <nav aria-label="${t.menu.principal}" class="absolute inset-x-6 top-full z-20 grid grid-cols-2 gap-x-6 rounded-2xl border-3 border-tinta bg-white px-6 py-4">${enlaces}</nav></details></div>
-  <details data-menu class="md:hidden"><summary aria-label="${t.menu.abrir}" class="flex size-12 list-none items-center justify-center rounded-xl border-3 border-tinta [&::-webkit-details-marker]:hidden">${ico.menu}</summary>
-    <div class="absolute inset-x-6 top-full z-20 flex flex-col gap-4 rounded-2xl border-3 border-tinta bg-white p-5"><nav aria-label="${t.menu.principal}" class="flex flex-col">${enlaces}</nav><div class="flex items-center gap-2.5">${redes()}${idiomas(t, rutas)}</div></div></details>
-</header>`;
+  <div class="hidden items-center gap-2.5 md:flex md:max-xl:ml-auto">${redes()}${idiomas(t, rutas)}</div>
+  <details data-menu class="group xl:hidden"><summary aria-label="${t.menu.abrir}" class="flex size-12 list-none items-center justify-center rounded-xl border-3 border-tinta bg-white group-open:bg-amarillo [&::-webkit-details-marker]:hidden"><span class="group-open:hidden">${ico.menu}</span><span class="hidden group-open:block">${ico.cerrar}</span></summary>
+    <div data-fondo class="menu-fondo fixed inset-0 top-17 bg-tinta/55 md:top-19.5"></div>
+    <div class="menu-panel absolute inset-x-3 top-full mt-3 max-h-[calc(100dvh-92px)] overflow-y-auto overscroll-contain rounded-2xl border-3 border-tinta bg-white md:inset-x-6 md:max-h-[calc(100dvh-102px)]">
+      <nav aria-label="${t.menu.principal}" class="grid px-4 py-1.5 md:grid-cols-2 md:gap-x-8 md:px-6 md:py-3">${enlacesMenu}</nav>
+      <div class="flex flex-col gap-4 border-t-3 border-tinta bg-turquesa-claro px-4 pt-4 pb-5 md:px-6">
+        <div class="grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-3">${boton(`${inicio}#formulario`, t.botones.prueba, '', 'col-span-2 bg-amarillo md:col-span-1')}${boton(wa(), 'WhatsApp', ico.whatsapp())}${boton(TEL, t.botones.llamar, ico.telefono)}</div>
+        <div class="flex items-center justify-between md:hidden"><span class="flex gap-2.5">${redes()}</span>${idiomas(t, rutas)}</div>
+      </div>
+    </div></details>
+</div></header>`;
 }
 
 const pie = (t) => `<footer class="pie bg-magenta text-white">
@@ -85,6 +93,7 @@ ${cabecera(t, rutas)}
 ${contenido}
 </main>
 ${pie(t)}
+${opciones(t)}
 </body>
 </html>
 `;

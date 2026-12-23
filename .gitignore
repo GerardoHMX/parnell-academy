@@ -5,3 +5,6 @@ dist/
 # Originales de trabajo: solo en local
 mascota/
 templates/
+
+# Proyectos editables de video: solo en local
+/videos/

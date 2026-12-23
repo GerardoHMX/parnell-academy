@@ -7,6 +7,7 @@ export default {
   menu: { abrir: 'Menú', principal: 'Principal', cursos: 'Cursos', deberes: 'Deberes', horarios: 'Horarios', precios: 'Precios', fechas: 'Fechas', nosotros: 'Nosotros', contacto: 'Contacto', idioma: 'Idioma', inicio: 'Parnell Academy, inicio' },
   botones: { prueba: 'Pide tu prueba de nivel', club: 'Preguntar por el club', llegar: 'Cómo llegar', llamar: 'Llamar', telefono: 'Teléfono' },
   compartir: { whatsapp: 'Compartir por WhatsApp', facebook: 'Compartir en Facebook', correo: 'Compartir por correo' },
+  opciones: { compartir: 'Compartir', correo: 'Enviar un correo', programa: 'Programa de correo', copiarEnlace: 'Copiar el enlace', copiarCorreo: 'Copiar la dirección', copiado: 'Copiado', noCopiado: 'No se ha podido copiar', cerrar: 'Cerrar' },
   portada: {
     h1: 'Idiomas y apoyo escolar en La&nbsp;Cala de&nbsp;Mijas',
     texto: 'Academia familiar con profesores nativos y grupos reducidos, de máximo 8 alumnos. Clases en el centro y online.',
@@ -88,8 +89,8 @@ export default {
     personas: [['Natasha Parnell', 'Directora y socia'], ['Richard Parnell', 'Socio y administrador'], ['Abigail Kaye', 'Profesora de inglés']],
   },
   contacto: {
-    h2: 'Ven a vernos', siguenos: 'Síguenos', verMapa: 'Ver el mapa',
-    aviso: 'El mapa es de Google, que puede usar cookies al abrirlo.', tituloMapa: 'Mapa de Google con la situación de Parnell Academy',
+    h2: 'Ven a vernos', siguenos: 'Síguenos',
+    tituloMapa: 'Mapa de Google con la situación de Parnell Academy',
   },
   pie: { direccion: 'Dirección', contacto: 'Contacto', comparte: 'Comparte la academia', mensaje: 'Parnell Academy, idiomas y apoyo escolar en La Cala de Mijas:' },
   legal: { aviso: ['Aviso legal', '/aviso-legal/'], privacidad: ['Privacidad', '/privacidad/'], cookies: ['Cookies', '/cookies/'] },

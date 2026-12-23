@@ -7,6 +7,7 @@ export default {
   menu: { abrir: 'Menu', principal: 'Main', cursos: 'Courses', deberes: 'Homework', horarios: 'Timetable', precios: 'Prices', fechas: 'Dates', nosotros: 'About us', contacto: 'Contact', idioma: 'Language', inicio: 'Parnell Academy, home' },
   botones: { prueba: 'Book a level test', club: 'Ask about the club', llegar: 'Get directions', llamar: 'Call us', telefono: 'Phone' },
   compartir: { whatsapp: 'Share on WhatsApp', facebook: 'Share on Facebook', correo: 'Share by email' },
+  opciones: { compartir: 'Share', correo: 'Send an email', programa: 'Email program', copiarEnlace: 'Copy the link', copiarCorreo: 'Copy the address', copiado: 'Copied', noCopiado: 'Could not copy', cerrar: 'Close' },
   portada: {
     h1: 'Languages and school support in La&nbsp;Cala de&nbsp;Mijas',
     texto: 'A family-run academy with native teachers and small groups of up to 8 students. Classes at the academy and online.',
@@ -88,8 +89,8 @@ export default {
     personas: [['Natasha Parnell', 'Director and partner'], ['Richard Parnell', 'Partner and administrator'], ['Abigail Kaye', 'English teacher']],
   },
   contacto: {
-    h2: 'Come and see us', siguenos: 'Follow us', verMapa: 'Show the map',
-    aviso: 'The map is from Google, which may use cookies when you open it.', tituloMapa: 'Google map showing where Parnell Academy is',
+    h2: 'Come and see us', siguenos: 'Follow us',
+    tituloMapa: 'Google map showing where Parnell Academy is',
   },
   pie: { direccion: 'Address', contacto: 'Contact', comparte: 'Share the academy', mensaje: 'Parnell Academy, languages and school support in La Cala de Mijas:' },
   legal: { aviso: ['Legal notice', '/en/legal-notice/'], privacidad: ['Privacy', '/en/privacy/'], cookies: ['Cookies', '/en/cookies/'] },

@@ -17,7 +17,7 @@ Una sola página que presenta la academia y lleva al visitante a escribir por Wh
 - **Formulario** único para pedir la prueba de nivel o hacer una consulta.
 - **Niveles** de A1 a C2 explicados en una frase.
 - **Botones para compartir** los cursos, los horarios y cada fecha.
-- **Mapa** de Google que solo se carga si el visitante lo pide, así no hace falta aviso de cookies.
+- **Mapa** de Google en la sección de contacto.
 - **Páginas legales** en los dos idiomas.
 
 ## Cómo se ve

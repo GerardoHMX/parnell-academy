@@ -59,7 +59,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body { overflow-x: clip; background: #fff; }
   a { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   a:hover { color: var(--color-magenta); }
@@ -69,7 +69,7 @@
   p, li { text-wrap: pretty; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    * { transition: none !important; }
+    * { transition: none !important; animation: none !important; }
   }
 }
 
@@ -80,6 +80,22 @@
       color-mix(in srgb, var(--antes, #fff), var(--fondo)) 0, var(--fondo) 80px,
       var(--fondo) calc(100% - 80px), color-mix(in srgb, var(--fondo), var(--despues, #fff)) 100%);
   }
+  .cabecera { box-shadow: 0 2px 10px rgb(17 17 17 / .12); }
+  .menu-enlace {
+    display: flex; min-height: 54px; align-items: center; gap: 14px; border-bottom: 2px solid rgb(17 17 17 / .12);
+    font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: var(--text-sub); line-height: 1.2; text-decoration: none;
+  }
+  .menu-enlace:last-child { border-bottom: 0; }
+  .menu-enlace > svg { transition: transform .12s; }
+  .menu-enlace:hover > svg { transform: translateX(4px); }
+  .menu-icono { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; border: 2px solid var(--color-tinta); border-radius: 12px; color: var(--color-tinta); }
+  .menu-panel { animation: menu-baja .18s ease-out; }
+  .menu-fondo { animation: menu-aparece .18s ease-out; }
+  @keyframes menu-baja { from { opacity: 0; transform: translateY(-10px); } }
+  @keyframes menu-aparece { from { opacity: 0; } }
+  /* Con el menú abierto, la página de detrás no se desplaza */
+  @media (max-width: 1239.98px) { html:has([data-menu][open]) { overflow: hidden; } }
+  dialog::backdrop { background: rgb(17 17 17 / .55); }
   .cuadricula {
     position: absolute; inset: 0;
     background-image: linear-gradient(#d9f3f3 2px, transparent 2px), linear-gradient(90deg, #d9f3f3 2px, transparent 2px);

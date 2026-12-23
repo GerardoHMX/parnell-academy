@@ -19,6 +19,8 @@ const previa = url !== CONFIG.web;
 const carpeta = new URL(url).pathname.replace(/\/$/, '');
 CONFIG.web = url;
 const adapta = (ruta, texto) => (carpeta && ruta.match(/(\/|\.html)$/) ? texto.replace(/(href|src)="\/(?!\/)/g, `$1="${carpeta}/`) : texto);
+// Todo enlace a otra web se abre en una pestaña nueva
+const externos = (texto) => texto.replace(/<a (?=[^>]*href="https?:)(?![^>]*target=)/g, '<a target="_blank" rel="noopener" ');
 const INICIO = { es: '/', en: '/en/' };
 es.listas = { ...es.listas, idioma: 'es', web: `${CONFIG.web}/` };
 en.listas = { ...en.listas, idioma: 'en', web: `${CONFIG.web}/en/` };
@@ -26,7 +28,7 @@ en.listas = { ...en.listas, idioma: 'en', web: `${CONFIG.web}/en/` };
 const guarda = (ruta, texto) => {
   const f = join(SALIDA, ruta.endsWith('/') ? `${ruta}index.html` : ruta);
   mkdirSync(dirname(f), { recursive: true });
-  writeFileSync(f, adapta(ruta, texto));
+  writeFileSync(f, externos(adapta(ruta, texto)));
 };
 
 rmSync(SALIDA, { recursive: true, force: true });
@@ -36,13 +38,22 @@ execFileSync('node_modules/.bin/tailwindcss', ['-i', 'src/css/estilos.css', '-o'
 if (carpeta) writeFileSync(`${SALIDA}/estilos.css`, readFileSync(`${SALIDA}/estilos.css`, 'utf8').replace(/url\((["']?)\/fuentes/g, `url($1${carpeta}/fuentes`));
 
 const ORDEN = [s.portada, s.cursos, s.metodo, s.deberes, s.horarios, s.precios, s.fechas, s.niveles, s.formulario, s.nosotros, s.contacto];
-const marco = (h1, cuerpo) => `<article class="legal mx-auto max-w-[760px] px-6 pt-8 pb-16"><h1 class="font-titulo text-titulo">${h1}</h1>${cuerpo}</article>`;
+// Páginas legales: el texto y, al lado, la profesora en una tarjeta que acompaña al bajar. En el móvil va bajo el título.
+const DIBUJO = {
+  aviso: ['corrige', 'bg-amarillo-claro', 'w-[210px] lg:w-[290px]'],
+  privacidad: ['saluda', 'bg-turquesa-claro', 'w-[92px] lg:w-[150px]'],
+  cookies: ['portatil', 'bg-amarillo-claro', 'w-[210px] lg:w-[290px]'],
+};
+const marco = (h1, cuerpo, [pose, fondo, ancho]) => `<article class="legal mx-auto grid max-w-[1200px] gap-x-16 px-6 pt-10 pb-16 lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_1fr] lg:pt-14">
+<h1 class="font-titulo text-titulo">${h1}</h1>
+<div class="mt-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0"><div class="flex justify-center rounded-2xl border-3 border-tinta px-6 pt-6 lg:sticky lg:top-28 lg:pt-9 ${fondo}">${profesora(pose, ancho, true)}</div></div>
+<div class="max-w-[720px]">${cuerpo}</div></article>`;
 
 for (const t of [es, en]) {
   guarda(INICIO[t.idioma], pagina(t, { rutas: INICIO, portada: true, indexar: !previa, version }, ORDEN.map((f) => f(t)).join('\n')));
-  for (const l of Object.values(LEGAL)) {
+  for (const [clave, l] of Object.entries(LEGAL)) {
     const [titulo, cuerpo] = l[t.idioma];
-    guarda(l.rutas[t.idioma], pagina(t, { titulo: `${titulo} | ${CONFIG.nombre}`, descripcion: `${titulo}. ${CONFIG.nombre}, La Cala de Mijas.`, rutas: l.rutas, indexar: false, version }, marco(titulo, cuerpo)));
+    guarda(l.rutas[t.idioma], pagina(t, { titulo: `${titulo} | ${CONFIG.nombre}`, descripcion: `${titulo}. ${CONFIG.nombre}, La Cala de Mijas.`, rutas: l.rutas, indexar: false, version }, marco(titulo, cuerpo, DIBUJO[clave])));
   }
 }
 

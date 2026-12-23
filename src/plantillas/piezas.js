@@ -22,13 +22,33 @@ export function compartir(frase, mensaje, t, ancla = '', clase = '') {
   const url = t.listas.web + ancla;
   const texto = encodeURIComponent(`${mensaje} ${url}`);
   return `<div class="flex flex-wrap items-center gap-x-4.5 gap-y-3">
-  <span class="inline-flex items-center gap-2.5 font-bold leading-snug">${ico.compartir}${frase}</span>
+  <a href="https://wa.me/?text=${texto}" data-compartir="${mensaje}" data-url="${url}" class="inline-flex min-h-11 items-center gap-2.5 leading-snug">${ico.compartir}${frase}</a>
   <span class="flex gap-2.5">
     ${redondo(`https://wa.me/?text=${texto}`, ico.whatsapp('#fff', 26), t.compartir.whatsapp, `bg-whatsapp ${clase}`)}
     ${redondo(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, ico.facebook, t.compartir.facebook, `bg-facebook ${clase}`)}
     ${redondo(`mailto:?subject=${encodeURIComponent(CONFIG.nombre)}&amp;body=${texto}`, ico.correo, t.compartir.correo, `bg-tinta ${clase}`)}
   </span>
 </div>`;
+}
+
+// Ventana con las formas de compartir o de escribir un correo. La rellena src/js/compartir.js.
+export function opciones(t) {
+  const o = t.opciones;
+  const clase = 'boton w-full';
+  const enlace = (via, icono, nombre) => `<a data-via="${via}" target="_blank" rel="noopener" class="${clase}">${icono}${nombre}</a>`;
+  return `<dialog data-opciones aria-labelledby="opciones-titulo" data-titulo-compartir="${o.compartir}" data-titulo-correo="${o.correo}" data-copiar-enlace="${o.copiarEnlace}" data-copiar-correo="${o.copiarCorreo}" data-copiado="${o.copiado}" data-no-copiado="${o.noCopiado}" class="m-auto w-[min(400px,calc(100vw-32px))] rounded-2xl border-3 border-tinta bg-white p-6 text-tinta">
+  <div class="flex flex-col gap-4">
+    <h2 id="opciones-titulo" class="font-titulo text-sub"></h2>
+    ${enlace('whatsapp', ico.whatsapp(), 'WhatsApp')}
+    ${enlace('facebook', ico.facebook, 'Facebook')}
+    ${enlace('gmail', ico.correo, 'Gmail')}
+    ${enlace('outlook', ico.correo, 'Outlook')}
+    <a data-via="programa" class="${clase}">${ico.correo}${o.programa}</a>
+    <button type="button" data-copiar class="${clase}"></button>
+    <p role="status" class="min-h-7 text-center" data-aviso></p>
+    <button type="button" data-cerrar class="min-h-11 self-center font-bold underline underline-offset-4">${o.cerrar}</button>
+  </div>
+</dialog>`;
 }
 
 const C = { blanco: '#fff', amarillo: 'var(--color-amarillo-claro)', turquesa: 'var(--color-turquesa-claro)' };

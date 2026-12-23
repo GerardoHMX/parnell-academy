@@ -44,11 +44,11 @@ export const LEGAL = {
   },
   cookies: {
     rutas: { es: '/cookies/', en: '/en/cookies/' },
-    es: ['Cookies', `<h2>Esta web no usa cookies propias</h2><p>No usamos cookies de publicidad ni de estadísticas, y por eso no verás ningún aviso para aceptarlas.</p>
+    es: ['Cookies', `<h2>Esta web no usa cookies propias</h2><p>No usamos cookies de publicidad ni de estadísticas.</p>
 <h2>Qué se guarda en tu navegador</h2><p>Guardamos una copia de los horarios, las fechas y los precios para que la página cargue antes. No contiene datos personales y puedes borrarla desde los ajustes del navegador.</p>
-<h2>El mapa de Google</h2><p>El mapa solo se carga si pulsas «Ver el mapa». A partir de ese momento, Google puede instalar sus propias cookies. Si prefieres evitarlo, usa la dirección que aparece junto al mapa.</p>`],
-    en: ['Cookies', `<h2>This website does not set its own cookies</h2><p>We do not use advertising or analytics cookies, which is why you won’t see a notice asking you to accept them.</p>
+<h2>El mapa de Google</h2><p>La página de inicio muestra un mapa de Google en la sección de contacto. Al cargarse, Google puede instalar sus propias cookies. Puedes bloquearlas desde los ajustes de tu navegador.</p>`],
+    en: ['Cookies', `<h2>This website does not set its own cookies</h2><p>We do not use advertising or analytics cookies.</p>
 <h2>What is stored in your browser</h2><p>We keep a copy of the timetable, dates and prices so that the page loads faster. It contains no personal data and you can delete it from your browser settings.</p>
-<h2>The Google map</h2><p>The map only loads if you press “Show the map”. From then on, Google may set its own cookies. If you would rather avoid that, use the address shown next to the map.</p>`],
+<h2>The Google map</h2><p>The home page shows a Google map in the contact section. When it loads, Google may set its own cookies. You can block them in your browser settings.</p>`],
   },
 };

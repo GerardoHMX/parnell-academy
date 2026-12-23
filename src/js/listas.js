@@ -77,7 +77,7 @@ export function fechas(lista, tipo, t, hoy = new Date()) {
   <span class="col-start-2 justify-self-start rounded-full border-2 border-tinta px-3.5 py-1 font-bold lg:col-start-auto ${/online/i.test(f.etiqueta) ? 'bg-turquesa' : 'bg-white'}">${esc(traduce(f.etiqueta, t.idioma))}</span>
   <span class="col-start-2 flex gap-5 lg:col-start-auto lg:justify-between">
     <a href="#formulario" data-interes="${esc(mensaje)}" class="${enlace}">${matricula ? t.reservar : t.prepararlo}</a>
-    <a href="https://wa.me/?text=${encodeURIComponent(`${mensaje}. Parnell Academy, La Cala de Mijas: ${t.web}`)}" data-compartir="${esc(mensaje)}" aria-label="${esc(`${t.compartir}: ${titulo}`)}" class="${enlace} gap-1.5">${compartir}${t.compartir}</a>
+    <a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`${mensaje}. Parnell Academy, La Cala de Mijas: ${t.web}#fechas`)}" data-compartir="${esc(`${mensaje}. Parnell Academy, La Cala de Mijas:`)}" data-url="${esc(t.web)}#fechas" aria-label="${esc(`${t.compartir}: ${titulo}`)}" class="${enlace} gap-1.5">${compartir}${t.compartir}</a>
   </span>
 </li>`;
     })

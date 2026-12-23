@@ -164,9 +164,6 @@ export const contacto = (t) => {
     </div>
     <div class="flex flex-col gap-2"><strong>${t.contacto.siguenos}</strong><span class="flex gap-2.5">${redes()}</span></div>
   </div>
-  <div data-mapa="https://www.google.com/maps?q=${lugar}&amp;hl=${t.idioma}&amp;z=16&amp;output=embed" data-titulo="${t.contacto.tituloMapa}" class="relative min-h-[440px] overflow-hidden rounded-[18px] border-3 border-tinta">
-    <div aria-hidden="true" class="absolute inset-0 [&>svg]:size-full">${ilus('mapa')}</div>
-    <div class="absolute inset-x-0 bottom-0 flex flex-wrap items-center gap-x-5 gap-y-3 border-t-3 border-tinta bg-white p-4"><button type="button" class="boton">${ico.lugar}${t.contacto.verMapa}</button><span class="flex-1 basis-[220px] leading-snug">${t.contacto.aviso}</span></div>
-  </div>
+  <iframe src="https://www.google.com/maps?q=${lugar}&amp;hl=${t.idioma}&amp;z=17&amp;output=embed" title="${t.contacto.tituloMapa}" loading="lazy" allowfullscreen class="block h-full min-h-[440px] w-full rounded-[18px] border-3 border-tinta"></iframe>
 </div>`);
 };
