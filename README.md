@@ -4,6 +4,9 @@ Sitio web de **Parnell Academy**, academia familiar de idiomas y apoyo escolar e
 
 **Ver el sitio:** https://gerardohmx.github.io/parnell-academy/ · [versión en inglés](https://gerardohmx.github.io/parnell-academy/en/)
 
+**Hoja de google** para configurar
+https://docs.google.com/spreadsheets/d/1gxAjY6_mKvVPlU-Lpa3niQri1Jmaa_7u_sXHo-d6Vxs/edit?usp=sharing
+
 > Es una vista previa: los horarios y las fechas son de ejemplo, y faltan los datos legales. Por eso está oculta a los buscadores. La dirección definitiva será parnellacademy.com.
 
 ![Portada del sitio, con el logo grande y la profesora saludando](docs/img/portada.webp)
