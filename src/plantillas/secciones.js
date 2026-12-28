@@ -7,7 +7,7 @@ import { TEL, wa, mapa, dato, ilus, profesora, h2, h3, boton, redes, compartir, 
 const AVISO = 'data-ejemplo class="text-gris"';
 const CABECERA = 'flex flex-wrap items-end justify-between gap-x-10 gap-y-2.5';
 
-export const portada = (t) => `<section id="inicio" style="background:linear-gradient(180deg,#fff calc(100% - 80px),color-mix(in srgb,#fff,var(--color-amarillo-claro)) 100%)">
+export const portada = (t) => `<section id="inicio" class="bg-white">
 <div class="mx-auto grid max-w-[1200px] gap-11 px-6 pt-8 pb-10 lg:grid-cols-[minmax(0,1.09fr)_minmax(0,1fr)] lg:items-center lg:gap-7">
   <div class="flex flex-col gap-6.5">
     <h1 class="font-titulo text-portada">${t.portada.h1}</h1>
@@ -21,7 +21,28 @@ export const portada = (t) => `<section id="inicio" style="background:linear-gra
   <div class="mx-auto w-[70%] max-w-[420px]">${ilus('logo-grande')}</div>
 </div></section>`;
 
-export const cursos = (t) => seccion({ id: 'cursos', fondo: 'amarillo' }, `<div class="flex flex-col gap-11">
+const ETAPAS = ['bg-amarillo', 'bg-turquesa-medio', 'bg-tinta text-white'];
+export const etapas = (t) => {
+  const [nombre, valor] = t.etapas.bachillerato;
+  return seccion({ id: 'etapas', despues: 'amarillo', clase: 'pt-6 pb-[clamp(54px,5.6vw,72px)]' }, `<div class="flex flex-col gap-8">
+  ${h2(t.etapas.h2)}
+  <ul class="grid gap-5.5 lg:grid-cols-3">${t.etapas.lista.map(([titulo, texto, puntos, enlace, destino], i) => `<li class="flex flex-col gap-4.5 rounded-[18px] p-6.5 ${ETAPAS[i]}">
+    ${h3(titulo)}
+    <p class="leading-normal">${texto}</p>
+    <ul class="flex flex-col gap-2.5">${puntos.map((p) => `<li class="flex gap-2.5 leading-normal"><span class="mt-0.5 flex-none">${ico.visto}</span>${p}</li>`).join('')}</ul>
+    ${i === 1 && valor === null ? `<p class="leading-normal">${nombre}: ${dato(null, t)}</p>` : ''}
+    <a href="${destino}" class="mt-auto inline-flex min-h-11 items-center self-start${i === 2 ? ' hover:text-amarillo' : ''}">${enlace}</a>
+  </li>`).join('')}</ul>
+</div>`);
+};
+
+export const examenes = (t) => seccion({ id: 'examenes', fondo: 'amarillo' }, `<div class="flex flex-col gap-8">
+  <div class="${CABECERA}"><div class="flex flex-col gap-3.5">${h2(t.examenes.h2)}<p class="max-w-[34em]">${t.examenes.texto}</p></div><p ${AVISO}>${t.fechas.ejemplo}</p></div>
+  <ul data-lista="titulos" class="border-b-2 border-tinta">${listas.titulos(DATOS.fechas, t.listas)}</ul>
+  <div class="flex flex-wrap items-center gap-x-7 gap-y-4.5"><a href="#formulario" data-interes="${t.examenes.interes}" class="boton bg-amarillo">${t.examenes.boton}</a><a href="#fechas" class="inline-flex min-h-11 items-center">${t.examenes.todas}</a></div>
+</div>`);
+
+export const cursos = (t) => seccion({ id: 'cursos', antes: 'amarillo' }, `<div class="flex flex-col gap-11">
   ${h2(t.cursos.h2)}
   <ul class="grid gap-x-8 gap-y-7.5 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
     ${t.cursos.lista.map(([dibujo, nombre, para, texto]) => `<li class="grid grid-cols-[112px_minmax(0,1fr)] content-start items-start gap-4">
@@ -32,13 +53,12 @@ export const cursos = (t) => seccion({ id: 'cursos', fondo: 'amarillo' }, `<div 
   ${compartir(t.cursos.comparte, t.cursos.mensaje, t, '#cursos')}
 </div>`);
 
-export const metodo = (t) => seccion({ id: 'metodo', antes: 'amarillo', despues: 'turquesa' }, `<div class="grid gap-11 lg:grid-cols-2 lg:items-center lg:gap-16">
-  <div class="mx-auto w-full max-w-[440px]">${ilus('libro').replace('Diccionario', t.metodo.libro)}</div>
+export const metodo = (t) => seccion({ id: 'metodo', despues: 'turquesa', clase: 'pt-2 pb-[clamp(54px,5.6vw,72px)]' }, `<div class="grid gap-7 lg:grid-cols-2 lg:gap-16">
   <div class="flex flex-col gap-6">
     ${h2(t.metodo.h2)}
     <p class="max-w-[34em] text-gris">${t.metodo.texto}</p>
-    <ul class="flex flex-col gap-3.5">${t.metodo.puntos.map(([a, b]) => `<li class="leading-normal"><strong>${a}</strong> ${b}</li>`).join('')}</ul>
   </div>
+  <ul class="self-start border-b-2 border-tinta">${t.metodo.puntos.map(([a, b]) => `<li class="border-t-2 border-tinta py-4 leading-normal"><strong>${a}</strong> ${b}</li>`).join('')}</ul>
 </div>`);
 
 const LAPICES = [['bg-amarillo', 90], ['bg-white', 70], ['bg-turquesa-medio', 80], ['bg-amarillo', 74], ['bg-white', 86], ['bg-turquesa-medio', 76], ['bg-amarillo', 100]];
@@ -64,17 +84,13 @@ export const deberes = (t) => seccion({ id: 'deberes', fondo: 'turquesa' }, `<di
 export const horarios = (t) => seccion({ id: 'horarios', antes: 'turquesa', cuadricula: true }, `<div class="flex flex-col gap-9">
   <div class="${CABECERA}">${h2(t.horarios.h2)}<p ${AVISO}>${t.horarios.ejemplo}</p></div>
   <ul data-lista="horarios" class="grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] gap-5.5">${listas.horarios(DATOS.horarios, t.listas)}</ul>
-  <div class="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-16">
-    <div class="flex flex-col gap-5.5"><p class="max-w-[34em] text-gris">${t.horarios.texto}</p>${compartir(t.horarios.comparte, t.horarios.mensaje, t, '#horarios', '', true)}</div>
-    <div class="mx-auto w-full max-w-[400px]">${ilus('lapiz-goma')}</div>
-  </div>
+  <div class="flex flex-wrap items-center justify-between gap-x-16 gap-y-5.5"><p class="max-w-[34em] text-gris">${t.horarios.texto}</p>${compartir(t.horarios.comparte, t.horarios.mensaje, t, '#horarios', '', true)}</div>
 </div>`);
 
 export const precios = (t) => seccion({ id: 'precios', despues: 'amarillo', clase: 'pt-12 pb-[clamp(54px,5.6vw,72px)]' }, `<div class="grid gap-11 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
   <div class="flex flex-col gap-5.5">
     ${h2(t.precios.h2)}
     <p data-lista="ahorro" class="max-w-[34em] text-gris">${listas.ahorro(DATOS.precios, t.listas)}</p>
-    <div class="w-[58%] max-w-[250px]">${ilus('calculadora')}</div>
   </div>
   <div class="flex flex-col gap-8">
     <table class="w-full border-collapse border-b-2 border-tinta">

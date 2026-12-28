@@ -2,8 +2,8 @@ import * as ico from '../js/iconos.js';
 import { CONFIG } from '../config.js';
 import { TEL, wa, h3, boton, redes, compartir, opciones } from './piezas.js';
 
-const NAV = ['cursos', 'deberes', 'horarios', 'precios', 'fechas', 'nosotros', 'contacto'];
-const ICONOS = { cursos: 'libro', deberes: 'lapiz', horarios: 'reloj', precios: 'etiqueta', fechas: 'calendario', nosotros: 'personas', contacto: 'lugar' };
+const NAV = ['cursos', 'deberes', 'examenes', 'horarios', 'precios', 'nosotros', 'contacto'];
+const ICONOS = { cursos: 'libro', deberes: 'lapiz', horarios: 'reloj', precios: 'etiqueta', examenes: 'calendario', nosotros: 'personas', contacto: 'lugar' };
 
 // `rutas` son las direcciones de esta misma página en cada idioma.
 const idiomas = (t, rutas) => `<span role="group" aria-label="${t.menu.idioma}" class="inline-flex overflow-hidden rounded-xl border-3 border-tinta">

@@ -24,6 +24,7 @@ function portada(t) {
     if (d.fechas) {
       pon('matr', listas.fechas(d.fechas, 'matr', t));
       pon('exam', listas.fechas(d.fechas, 'exam', t));
+      pon('titulos', listas.titulos(d.fechas, t));
     }
     if (d.precios?.length) {
       pon('grupo', listas.preciosGrupo(d.precios, t));

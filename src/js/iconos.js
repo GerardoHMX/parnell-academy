@@ -13,6 +13,7 @@ export const camara = linea('<path d="M4 7.500h3.500L9 5h6l1.500 2.500H20a1 1 0 
 
 // Iconos del menú de pantallas pequeñas
 export const cerrar = linea('<path d="M6 6l12 12M18 6L6 18"/>');
+export const visto = linea('<path d="M5 12.500l4.500 4.500L19 7.500"/>');
 export const flecha = linea('<path d="M9 5l7 7-7 7"/>');
 export const libro = linea('<path d="M12 6.500C10 5 7 4.500 3 4.500v14c4 0 7 .5 9 2 2-1.500 5-2 9-2v-14c-4 0-7 .5-9 2ZM12 6.500v14"/>');
 export const lapiz = linea('<path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19 4 20ZM14 6.500l3.500 3.500"/>');

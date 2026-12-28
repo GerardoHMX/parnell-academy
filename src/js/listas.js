@@ -54,24 +54,45 @@ const aFecha = (texto) => {
   return new Date(a, m - 1, d);
 };
 
-export function fechas(lista, tipo, t, hoy = new Date()) {
+const region = (t) => (t.idioma === 'en' ? 'en-GB' : 'es-ES');
+const diaMes = (d, t) => `${d.getDate()} ${d.toLocaleDateString(region(t), { month: 'short' }).replace('.', '')}`;
+
+// Fechas de un tipo que aún no han pasado, de la más cercana a la más lejana.
+function proximas(lista, tipo, hoy) {
   const inicio = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
-  const region = t.idioma === 'en' ? 'en-GB' : 'es-ES';
-  const vigentes = (lista ?? [])
+  return (lista ?? [])
     .filter((f) => String(f.tipo).toLowerCase().startsWith(tipo) && aFecha(f.fecha) >= inicio)
     .sort((a, b) => aFecha(a.fecha) - aFecha(b.fecha));
+}
+
+export function fechas(lista, tipo, t, hoy = new Date()) {
+  const vigentes = proximas(lista, tipo, hoy);
   if (!vigentes.length) return `<li class="border-t-3 border-tinta py-4 leading-normal">${t.sinFechas}</li>`;
   return vigentes
     .map((f) => {
       const d = aFecha(f.fecha);
-      const corta = `${d.getDate()} ${d.toLocaleDateString(region, { month: 'short' }).replace('.', '')}`;
       const titulo = segun(f.titulo, f.tituloEn, t.idioma);
       const detalle = segun(f.detalle, f.detalleEn, t.idioma);
-      const linea = tipo === 'matr' ? `${t.empieza.replace('{dia}', d.toLocaleDateString(region, { weekday: 'long' }))} ${detalle}` : detalle;
+      const linea = tipo === 'matr' ? `${t.empieza.replace('{dia}', d.toLocaleDateString(region(t), { weekday: 'long' }))} ${detalle}` : detalle;
       return `<li class="grid grid-cols-[88px_minmax(0,1fr)] items-start gap-x-4.5 gap-y-1.5 border-t-3 border-tinta py-4 lg:grid-cols-[84px_minmax(0,1fr)_auto] lg:items-center lg:gap-x-5">
-  <time datetime="${esc(f.fecha)}" class="font-titulo text-sub whitespace-nowrap">${esc(corta)}</time>
+  <time datetime="${esc(f.fecha)}" class="font-titulo text-sub whitespace-nowrap">${esc(diaMes(d, t))}</time>
   <span class="leading-normal"><strong>${esc(titulo)}</strong><br>${esc(linea)}</span>
   <span class="col-start-2 justify-self-start rounded-full border-2 border-tinta px-3.5 py-1 font-bold lg:col-start-auto ${/online/i.test(f.etiqueta) ? 'bg-turquesa' : 'bg-white'}">${esc(traduce(f.etiqueta, t.idioma))}</span>
+</li>`;
+    })
+    .join('');
+}
+
+// Los títulos que se preparan, cada uno con su próximo examen.
+export function titulos(lista, t, hoy = new Date()) {
+  const examenes = proximas(lista, 'exam', hoy);
+  return t.titulos
+    .map(([nombre, idioma, clave]) => {
+      const f = examenes.find((e) => new RegExp(`\\b(${clave})\\b`, 'i').test(`${e.etiqueta} ${e.titulo} ${e.detalle}`));
+      return `<li class="grid gap-x-8 gap-y-1.5 border-t-2 border-tinta py-5 leading-normal md:grid-cols-[minmax(0,1.4fr)_minmax(0,1.4fr)_minmax(0,1fr)] md:items-center">
+  <h3 class="font-titulo text-titulo">${nombre}</h3>
+  <span><strong>${idioma}</strong>${f ? `<br>${esc(segun(f.titulo, f.tituloEn, t.idioma))}` : ''}</span>
+  <span>${t.proximo}<br>${f ? `<time datetime="${esc(f.fecha)}" class="font-titulo text-sub">${esc(diaMes(aFecha(f.fecha), t))}</time>` : `<strong>${t.sinExamen}</strong>`}</span>
 </li>`;
     })
     .join('');

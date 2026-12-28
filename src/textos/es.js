@@ -4,30 +4,44 @@ export default {
   titulo: 'Parnell Academy | Idiomas y apoyo escolar en La Cala de Mijas',
   descripcion: 'Academia familiar en La Cala de Mijas: inglés, español y francés con profesores nativos, preparación de exámenes, club de deberes y psicopedagogía.',
   saltar: 'Ir al contenido',
-  menu: { abrir: 'Menú', principal: 'Principal', cursos: 'Cursos', deberes: 'Deberes', horarios: 'Horarios', precios: 'Precios', fechas: 'Fechas', nosotros: 'Nosotros', contacto: 'Contacto', idioma: 'Idioma', inicio: 'Parnell Academy, inicio' },
+  menu: { abrir: 'Menú', principal: 'Principal', cursos: 'Cursos', deberes: 'Apoyo', examenes: 'Exámenes', horarios: 'Horarios', precios: 'Precios', nosotros: 'Nosotros', contacto: 'Contacto', idioma: 'Idioma', inicio: 'Parnell Academy, inicio' },
   botones: { prueba: 'Pide tu prueba de nivel', pruebaCorta: 'Prueba de nivel', club: 'Preguntar por el club', llegar: 'Cómo llegar', llamar: 'Llamar', telefono: 'Teléfono' },
   compartir: { whatsapp: 'Compartir por WhatsApp', facebook: 'Compartir en Facebook', correo: 'Compartir por correo' },
   opciones: { compartir: 'Compartir', correo: 'Enviar un correo', programa: 'Programa de correo', copiarEnlace: 'Copiar el enlace', copiarCorreo: 'Copiar la dirección', copiado: 'Copiado', noCopiado: 'No se ha podido copiar', cerrar: 'Cerrar' },
   portada: {
     h1: 'Idiomas y apoyo escolar en La&nbsp;Cala de&nbsp;Mijas',
-    texto: 'Academia familiar con profesores nativos y grupos reducidos, de máximo 8 alumnos. Clases en el centro y online.',
+    texto: 'Desde primaria hasta la universidad, y también para adultos. Profesores nativos, grupos de máximo 8 alumnos y preparación de títulos oficiales. Clases en el centro y online.',
+  },
+  etapas: {
+    h2: '¿En qué etapa estás?',
+    // null = pendiente de que lo confirme la academia
+    bachillerato: ['Bachillerato y selectividad', null],
+    lista: [
+      ['Primaria', 'Para llevar las tareas al día y empezar bien con los idiomas.', ['Deberes de todas las asignaturas', 'Idiomas a través de historias', 'Profesores nativos'], 'Ver el club de deberes', '#deberes'],
+      ['ESO y Bachillerato', 'Para aprobar, entender y llegar al examen con el nivel que piden.', ['Matemáticas, física, química, biología, lengua y economía', 'Técnicas de estudio', 'Inglés y francés con título oficial'], 'Ver el apoyo escolar', '#deberes'],
+      ['Jóvenes y adultos', 'Para la universidad, el trabajo o la vida aquí.', ['Cambridge, DELE, DELF y DALF', 'Conversación para ganar fluidez', 'Español para la nacionalidad'], 'Ver títulos y cursos', '#examenes'],
+    ],
+  },
+  examenes: {
+    h2: 'Prepara tu título oficial',
+    texto: 'Para la universidad, el trabajo o la nacionalidad. Te ayudamos a elegir el nivel y te preparamos para el examen.',
+    boton: 'Preparar un examen', interes: 'preparar un examen oficial', todas: 'Ver todas las fechas',
   },
   cursos: {
-    h2: '¿Qué asignatura toca hoy?',
+    h2: 'Cursos',
     lista: [
       ['ingles', 'Inglés', 'Todas las edades', 'Todas las destrezas: speaking, listening, reading y writing. Preparación de Cambridge.'],
       ['espanol', 'Español', 'De A1 a B2 y más', 'Para extranjeros que viven aquí: gramática, comprensión y expresión, en grupo o en clases individuales. Preparación ELE y examen de nacionalidad.'],
       ['frances', 'Francés', 'Todos los niveles', 'Desde principiante hasta un nivel avanzado. Preparamos las certificaciones DELF y DALF.'],
       ['conversacion', 'Conversación', 'Inglés y español', 'Para ganar confianza y fluidez, en grupo pequeño o individual.'],
       ['ninos', 'Idiomas para niños', 'Por edad y nivel', 'Aprenden a través de historias, con profesorado nativo.'],
-      ['deberes', 'Ayuda con los deberes', 'Primaria y secundaria', 'Una hora para sacar adelante las tareas del día.'],
+      ['deberes', 'Apoyo escolar', 'Primaria y secundaria', 'Una hora para sacar adelante las tareas del día.'],
     ],
     comparte: '¿Conoces a alguien que quiera aprender? Pásale los cursos.',
     mensaje: 'Mira los cursos de Parnell Academy en La Cala de Mijas:',
   },
   metodo: {
     h2: 'Aprender debe ser divertido, interesante y estimulante',
-    libro: 'Diccionario',
     texto: 'Trabajamos vocabulario, gramática y comunicación a través de historias, de forma natural y ordenada. El objetivo es ganar confianza y fluidez.',
     puntos: [
       ['Grupos de máximo 8 alumnos.', 'Lo habitual son 6. En los cursos de Cambridge, hasta 10.'],
@@ -43,7 +57,7 @@ export default {
     mensaje: 'Hola, quería información sobre el club de deberes.',
   },
   horarios: {
-    h2: 'Apúntalo en la agenda',
+    h2: 'Horarios',
     ejemplo: 'Horarios de ejemplo, pendientes de confirmar',
     texto: 'El curso va del 1 de septiembre al 30 de junio. En julio y agosto hay clases por la mañana, con otro formato. Cerramos en Navidad y los festivos oficiales.',
     comparte: 'Comparte los horarios',
@@ -94,7 +108,7 @@ export default {
     personas: [['Natasha Parnell', 'Directora y socia'], ['Richard Parnell', 'Socio y administrador'], ['Abigail Kaye', 'Profesora de inglés']],
   },
   opiniones: {
-    h2: 'Lo que cuentan las familias',
+    h2: 'Lo que cuentan nuestros alumnos',
     enlace: 'Leer opiniones en Google',
     hueco: 'Aquí irá la opinión de una familia o de un alumno.',
     // Solo opiniones reales y con permiso: ['Texto', 'Nombre', 'Curso o relación con la academia']
@@ -143,6 +157,9 @@ export default {
   listas: {
     a: 'a', pedirPlaza: 'Pedir plaza', empieza: 'Empieza el {dia}.',
     sinHorarios: 'Estamos preparando los horarios. Escríbenos y te contamos qué grupos hay.',
+    // Nombre, idioma y palabra que lo identifica en la hoja de Google
+    titulos: [['Cambridge', 'Inglés', 'cambridge'], ['DELE', 'Español', 'dele'], ['DELF y DALF', 'Francés', 'delf|dalf']],
+    proximo: 'Próximo examen', sinExamen: 'Pregúntanos la fecha',
     sinFechas: 'Pronto anunciaremos nuevas fechas. Pregúntanos y te avisamos.',
     ahorro: 'Si pagas tres meses por adelantado, ahorras {euros}.', ahorroDesde: 'Si pagas tres meses por adelantado, ahorras desde {euros}.',
     enviando: 'Enviando…',

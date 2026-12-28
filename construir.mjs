@@ -37,7 +37,7 @@ for (const c of ['img', 'fuentes', 'js']) cpSync(`src/${c}`, join(SALIDA, c), { 
 execFileSync('node_modules/.bin/tailwindcss', ['-i', 'src/css/estilos.css', '-o', `${SALIDA}/estilos.css`, '--minify'], { stdio: ['ignore', 'ignore', 'inherit'] });
 if (carpeta) writeFileSync(`${SALIDA}/estilos.css`, readFileSync(`${SALIDA}/estilos.css`, 'utf8').replace(/url\((["']?)\/fuentes/g, `url($1${carpeta}/fuentes`));
 
-const ORDEN = [s.portada, s.cursos, s.metodo, s.deberes, s.horarios, s.precios, s.fechas, s.niveles, s.opiniones, s.formulario, s.nosotros, s.centro, s.preguntas, s.contacto, s.fijo];
+const ORDEN = [s.portada, s.etapas, s.examenes, s.cursos, s.metodo, s.deberes, s.horarios, s.precios, s.fechas, s.niveles, s.opiniones, s.formulario, s.nosotros, s.centro, s.preguntas, s.contacto, s.fijo];
 // Páginas legales: el texto y, al lado, la profesora en una tarjeta que acompaña al bajar. En el móvil va bajo el título.
 const DIBUJO = {
   aviso: ['corrige', 'bg-amarillo-claro', 'w-[210px] lg:w-[290px]'],
@@ -80,6 +80,7 @@ const avisos = previa ? [`vista previa para ${url}, oculta a los buscadores.`] :
 if (!CONFIG.enlaceGoogle) avisos.push('Hoja de Google sin conectar: se usan los datos de src/datos.js y el formulario abre el correo.');
 if (!CONFIG.razonSocial || !CONFIG.nif) avisos.push('Faltan la razón social y el NIF en las páginas legales.');
 const faltan = [
+  es.etapas.bachillerato[1] === null && 'apoyo en bachillerato y selectividad',
   !es.opiniones.lista.length && 'opiniones',
   Object.values(CONFIG.fotos).some((f) => !f) && 'fotos del centro',
   es.formulario.prueba.some(([, v]) => v === null) && 'detalles de la prueba de nivel',

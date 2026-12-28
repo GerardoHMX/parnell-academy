@@ -4,30 +4,43 @@ export default {
   titulo: 'Parnell Academy | Languages and school support in La Cala de Mijas',
   descripcion: 'Family-run academy in La Cala de Mijas: English, Spanish and French with native teachers, exam preparation, homework club and educational psychology.',
   saltar: 'Skip to content',
-  menu: { abrir: 'Menu', principal: 'Main', cursos: 'Courses', deberes: 'Homework', horarios: 'Timetable', precios: 'Prices', fechas: 'Dates', nosotros: 'About us', contacto: 'Contact', idioma: 'Language', inicio: 'Parnell Academy, home' },
+  menu: { abrir: 'Menu', principal: 'Main', cursos: 'Courses', deberes: 'Support', examenes: 'Exams', horarios: 'Timetable', precios: 'Prices', nosotros: 'About us', contacto: 'Contact', idioma: 'Language', inicio: 'Parnell Academy, home' },
   botones: { prueba: 'Book a level test', pruebaCorta: 'Level test', club: 'Ask about the club', llegar: 'Get directions', llamar: 'Call us', telefono: 'Phone' },
   compartir: { whatsapp: 'Share on WhatsApp', facebook: 'Share on Facebook', correo: 'Share by email' },
   opciones: { compartir: 'Share', correo: 'Send an email', programa: 'Email program', copiarEnlace: 'Copy the link', copiarCorreo: 'Copy the address', copiado: 'Copied', noCopiado: 'Could not copy', cerrar: 'Close' },
   portada: {
     h1: 'Languages and school support in La&nbsp;Cala de&nbsp;Mijas',
-    texto: 'A family-run academy with native teachers and small groups of up to 8 students. Classes at the academy and online.',
+    texto: 'From primary school to university, and for adults too. Native teachers, groups of up to 8 students and preparation for official certificates. Classes at the academy and online.',
+  },
+  etapas: {
+    h2: 'What stage are you at?',
+    bachillerato: ['Bachillerato and university entrance exams', null],
+    lista: [
+      ['Primary school', 'To keep up with homework and get a good start in languages.', ['Homework in every subject', 'Languages through stories', 'Native teachers'], 'See the homework club', '#deberes'],
+      ['Secondary school', 'To pass, understand and reach the exam at the level you need.', ['Maths, physics, chemistry, biology, Spanish and economics', 'Study skills', 'English and French with an official certificate'], 'See school support', '#deberes'],
+      ['Young people and adults', 'For university, work or life here.', ['Cambridge, DELE, DELF and DALF', 'Conversation to build fluency', 'Spanish for nationality'], 'See certificates and courses', '#examenes'],
+    ],
+  },
+  examenes: {
+    h2: 'Get your official certificate',
+    texto: 'For university, work or nationality. We help you choose the level and prepare you for the exam.',
+    boton: 'Prepare for an exam', interes: 'preparing for an official exam', todas: 'See all dates',
   },
   cursos: {
-    h2: 'What are we learning today?',
+    h2: 'Courses',
     lista: [
       ['ingles', 'English', 'All ages', 'All four skills: speaking, listening, reading and writing. Cambridge exam preparation.'],
       ['espanol', 'Spanish', 'From A1 to B2 and beyond', 'For people from abroad who live here: grammar, comprehension, writing and speaking, in a group or one to one. ELE and nationality exam preparation.'],
       ['frances', 'French', 'All levels', 'From beginner to advanced. We prepare you for the DELF and DALF certificates.'],
       ['conversacion', 'Conversation', 'English and Spanish', 'Build confidence and fluency, in a small group or one to one.'],
       ['ninos', 'Languages for children', 'By age and level', 'Children learn through stories, with native teachers.'],
-      ['deberes', 'Homework help', 'Primary and secondary', 'One hour to get through the day’s homework.'],
+      ['deberes', 'School support', 'Primary and secondary', 'One hour to get through the day’s homework.'],
     ],
     comparte: 'Know someone who wants to learn? Send them our courses.',
     mensaje: 'Have a look at the courses at Parnell Academy in La Cala de Mijas:',
   },
   metodo: {
     h2: 'Learning should be fun, interesting and stimulating',
-    libro: 'Dictionary',
     texto: 'We work on vocabulary, grammar and communication through stories, in a natural and structured way. The goal is confidence and fluency.',
     puntos: [
       ['Groups of up to 8 students.', 'Usually 6. Up to 10 in Cambridge courses.'],
@@ -43,7 +56,7 @@ export default {
     mensaje: 'Hello, I would like some information about the homework club.',
   },
   horarios: {
-    h2: 'Put it in your diary',
+    h2: 'Timetable',
     ejemplo: 'Sample timetable, to be confirmed',
     texto: 'The course runs from 1 September to 30 June. In July and August there are morning classes in a different format. We close at Christmas and on public holidays.',
     comparte: 'Share the timetable',
@@ -93,7 +106,7 @@ export default {
     personas: [['Natasha Parnell', 'Director and partner'], ['Richard Parnell', 'Partner and administrator'], ['Abigail Kaye', 'English teacher']],
   },
   opiniones: {
-    h2: 'What families say',
+    h2: 'What our students say',
     enlace: 'Read reviews on Google',
     hueco: 'A review from a family or student will go here.',
     lista: [],
@@ -139,6 +152,8 @@ export default {
   listas: {
     a: 'to', pedirPlaza: 'Book a place', empieza: 'Starts on {dia}.',
     sinHorarios: 'We are preparing the timetable. Write to us and we’ll tell you which groups are running.',
+    titulos: [['Cambridge', 'English', 'cambridge'], ['DELE', 'Spanish', 'dele'], ['DELF and DALF', 'French', 'delf|dalf']],
+    proximo: 'Next exam', sinExamen: 'Ask us for the date',
     sinFechas: 'We’ll announce new dates soon. Ask us and we’ll let you know.',
     ahorro: 'Pay for three months in advance and save {euros}.', ahorroDesde: 'Pay for three months in advance and save from {euros}.',
     enviando: 'Sending…',
