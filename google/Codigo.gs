@@ -1,9 +1,10 @@
 /**
  * Hoja de Google de Parnell Academy.
- * - Entrega a la web los horarios, las fechas y los precios.
+ * - Entrega a la web los horarios, las fechas, los precios y los medios de contacto.
  * - Recibe el formulario de la web y lo manda por correo a la academia.
  * Instrucciones de instalación: README.md, en esta misma carpeta
  */
+// A este correo llegan los formularios. No depende de la pestaña Contacto, para que nadie los desvíe desde la hoja.
 const CORREO = 'info@parnellacademy.com';
 const MAXIMO_POR_HORA = 30;
 
@@ -12,9 +13,10 @@ const PESTANAS = {
   Horarios: { 'Días': 'dias', 'Empieza': 'inicio', 'Termina': 'fin', 'Curso': 'curso', 'Curso en inglés': 'cursoEn', 'Para quién': 'publico', 'Modalidad': 'modalidad' },
   Fechas: { 'Tipo': 'tipo', 'Fecha': 'fecha', 'Título': 'titulo', 'Título en inglés': 'tituloEn', 'Detalle': 'detalle', 'Detalle en inglés': 'detalleEn', 'Etiqueta': 'etiqueta' },
   Precios: { 'Concepto': 'concepto', 'Concepto en inglés': 'conceptoEn', 'Detalle': 'detalle', 'Detalle en inglés': 'detalleEn', '1 mes': 'mes', '3 meses': 'trimestre', 'Precio suelto': 'precio', 'Por': 'unidad' },
+  Contacto: { 'Medio': 'medio', 'Dato': 'valor' },
 };
 
-/** Ejecutar una sola vez: crea las pestañas con sus columnas, desplegables y los precios actuales. */
+/** Crea las pestañas que falten, con sus columnas, desplegables, precios y contactos actuales. Se puede repetir: no toca las que ya existen. */
 function prepararHoja() {
   const libro = SpreadsheetApp.getActive();
   Object.keys(PESTANAS).forEach(function (nombre) {
@@ -44,6 +46,19 @@ function prepararHoja() {
       ];
       hoja.getRange(2, 1, precios.length, precios[0].length).setValues(precios);
     }
+    if (nombre === 'Contacto') {
+      const medios = [
+        ['Teléfono', '952 494 094', 'Con espacios, como quieras que se lea'],
+        ['WhatsApp', '628 013 616', 'Si no es español, con prefijo: +44…'],
+        ['Correo', 'info@parnellacademy.com', 'El que se ve en la web. Los formularios llegan al que está en Apps Script'],
+        ['Instagram', 'https://www.instagram.com/parnellacademy/', 'Dirección completa. Vacío: el icono se oculta'],
+        ['Facebook', 'https://www.facebook.com/parnellacademy', 'Dirección completa. Vacío: el icono del pie se oculta'],
+      ];
+      hoja.getRange('B2:B').setNumberFormat('@'); // teléfonos como texto
+      hoja.getRange(2, 1, medios.length, 3).setValues(medios);
+      hoja.getRange('C1').setValue('Cómo escribirlo').setFontWeight('bold').setBackground('#ffd33c');
+      hoja.autoResizeColumn(3);
+    }
     hoja.autoResizeColumns(1, columnas.length);
   });
 }
@@ -52,7 +67,7 @@ function desplegable(hoja, rango, opciones) {
   hoja.getRange(rango).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(opciones, true).setAllowInvalid(true).build());
 }
 
-/** La web pide los datos. Solo salen las tres pestañas conocidas y sus columnas. */
+/** La web pide los datos. Solo salen las pestañas conocidas y sus columnas. */
 function doGet() {
   const salida = {};
   Object.keys(PESTANAS).forEach(function (nombre) {
@@ -82,6 +97,7 @@ function leer(nombre) {
     .filter(function (o) {
       if (nombre === 'Horarios') return o.dias && o.inicio && o.curso;
       if (nombre === 'Fechas') return o.tipo && /^\d{4}-\d{2}-\d{2}$/.test(o.fecha) && o.titulo;
+      if (nombre === 'Contacto') return o.medio; // sin dato también cuenta: oculta la red social
       return o.concepto;
     });
 }

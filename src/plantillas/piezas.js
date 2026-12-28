@@ -18,12 +18,12 @@ export const h2 = (t) => `<h2 class="font-titulo text-titulo">${t}</h2>`;
 export const h3 = (t) => `<h3 class="font-titulo text-sub">${t}</h3>`;
 export const boton = (href, texto, icono = '', clase = '') => `<a href="${href}" class="boton ${clase}">${icono}${texto}</a>`;
 const redondo = (href, icono, nombre, clase) => `<a href="${href}" aria-label="${nombre}" class="redondo ${clase}">${icono}</a>`;
+const perfil = (red, icono, nombre, clase) => redondo(CONFIG[red], icono, nombre, clase).replace('<a ', `<a data-red="${red}" `);
 
-export const redes = () =>
-  redondo(CONFIG.instagram, ico.instagram, 'Instagram', 'instagram') + redondo(CONFIG.facebook, ico.facebook, 'Facebook', 'bg-facebook');
-
+// Instagram no permite compartir enlaces desde una web: su icono lleva al perfil de la academia.
+// Con `paginaFacebook`, el icono de Facebook también lleva al perfil.
 // Con `soloIcono`, la frase no se ve: queda como nombre accesible y ayuda al pasar el ratón.
-export function compartir(frase, mensaje, t, ancla = '', clase = '', soloIcono = false) {
+export function compartir(frase, mensaje, t, ancla = '', clase = '', soloIcono = false, paginaFacebook = false) {
   const url = t.listas.web + ancla;
   const texto = encodeURIComponent(`${mensaje} ${url}`);
   return `<div class="flex flex-wrap items-center gap-x-4.5 gap-y-3">
@@ -31,7 +31,8 @@ export function compartir(frase, mensaje, t, ancla = '', clase = '', soloIcono =
   <span class="flex gap-2.5">
     <a href="https://wa.me/?text=${texto}" data-compartir="${mensaje}" data-url="${url}" aria-label="${soloIcono ? frase : t.opciones.compartir}" title="${soloIcono ? frase : t.opciones.compartir}" class="redondo bg-magenta ${clase}">${ico.compartir}</a>
     ${redondo(`https://wa.me/?text=${texto}`, ico.whatsapp('#fff', 26), t.compartir.whatsapp, `bg-whatsapp ${clase}`)}
-    ${redondo(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, ico.facebook, t.compartir.facebook, `bg-facebook ${clase}`)}
+    ${paginaFacebook ? perfil('facebook', ico.facebook, 'Facebook', `bg-facebook ${clase}`) : redondo(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, ico.facebook, t.compartir.facebook, `bg-facebook ${clase}`)}
+    ${perfil('instagram', ico.instagram, 'Instagram', `instagram ${clase}`)}
     ${redondo(`mailto:?subject=${encodeURIComponent(CONFIG.nombre)}&amp;body=${texto}`, ico.correo, t.compartir.correo, `bg-tinta ${clase}`)}
   </span>
 </div>`;

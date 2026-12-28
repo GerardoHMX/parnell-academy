@@ -3,11 +3,12 @@ import { CONFIG as c } from '../config.js';
 
 const falta = (valor, aviso) => valor || `<mark>${aviso}</mark>`;
 const direccion = 'Plaza del Bulevar, Edif. Supersol, 1.ª planta, local 7, 29649 Mijas Costa, Málaga';
+const telefono = `<a href="tel:${c.telefono.enlace}">${c.telefono.visible}</a>`;
 const correo = `<a href="mailto:${c.correo}">${c.correo}</a>`;
 const aepd = '<a href="https://www.aepd.es">www.aepd.es</a>';
 
-const titularEs = `<ul><li>Titular: ${falta(c.razonSocial, 'PENDIENTE: nombre o razón social')}</li><li>NIF: ${falta(c.nif, 'PENDIENTE: NIF')}</li><li>Domicilio: ${direccion}</li><li>Teléfono: ${c.telefono.visible}</li><li>Correo: ${correo}</li></ul>`;
-const titularEn = `<ul><li>Owner: ${falta(c.razonSocial, 'PENDING: name or company name')}</li><li>Tax ID (NIF): ${falta(c.nif, 'PENDING: tax ID')}</li><li>Address: ${direccion}</li><li>Phone: ${c.telefono.visible}</li><li>Email: ${correo}</li></ul>`;
+const titularEs = `<ul><li>Titular: ${falta(c.razonSocial, 'PENDIENTE: nombre o razón social')}</li><li>NIF: ${falta(c.nif, 'PENDIENTE: NIF')}</li><li>Domicilio: ${direccion}</li><li>Teléfono: ${telefono}</li><li>Correo: ${correo}</li></ul>`;
+const titularEn = `<ul><li>Owner: ${falta(c.razonSocial, 'PENDING: name or company name')}</li><li>Tax ID (NIF): ${falta(c.nif, 'PENDING: tax ID')}</li><li>Address: ${direccion}</li><li>Phone: ${telefono}</li><li>Email: ${correo}</li></ul>`;
 
 export const LEGAL = {
   aviso: {

@@ -16,7 +16,7 @@ https://docs.google.com/spreadsheets/d/1gxAjY6_mKvVPlU-Lpa3niQri1Jmaa_7u_sXHo-d6
 Una sola página que presenta la academia y lleva al visitante a escribir por WhatsApp, llamar o pedir una prueba de nivel.
 
 - **Cursos** de inglés, español, francés, conversación e idiomas para niños, y ayuda con los deberes.
-- **Horarios, fechas y precios** que la academia actualiza desde una hoja de Google, sin tocar el código. Las fechas pasadas se ocultan solas.
+- **Horarios, fechas, precios y contactos** que la academia actualiza desde una hoja de Google, sin tocar el código. Las fechas pasadas se ocultan solas.
 - **Formulario** único para pedir la prueba de nivel o hacer una consulta.
 - **Niveles** de A1 a C2 explicados en una frase.
 - **Botones para compartir** los cursos, los horarios y las fechas.
@@ -59,7 +59,8 @@ Cada cambio en `main` actualiza la vista previa con GitHub Actions.
 
 | Qué | Dónde |
 |---|---|
-| Teléfonos, correo, redes, dirección y datos legales | `src/config.js` |
+| Teléfonos, correo y redes | Pestaña Contacto de la hoja de Google; `src/config.js` es el respaldo |
+| Dirección y datos legales | `src/config.js` |
 | Textos en español e inglés | `src/textos/es.js` y `src/textos/en.js` |
 | Páginas legales | `src/textos/legal.js` |
 | Horarios, fechas y precios | Hoja de Google ([cómo conectarla](google/README.md)); `src/datos.js` es el respaldo |

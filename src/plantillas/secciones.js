@@ -2,7 +2,7 @@ import * as ico from '../js/iconos.js';
 import * as listas from '../js/listas.js';
 import { CONFIG } from '../config.js';
 import { DATOS } from '../datos.js';
-import { TEL, wa, mapa, dato, ilus, profesora, h2, h3, boton, redes, compartir, seccion } from './piezas.js';
+import { TEL, wa, mapa, dato, ilus, profesora, h2, h3, boton, compartir, seccion } from './piezas.js';
 
 const AVISO = 'data-ejemplo class="text-gris"';
 const CABECERA = 'flex flex-wrap items-end justify-between gap-x-10 gap-y-2.5';
@@ -223,7 +223,6 @@ export const contacto = (t) => {
       <a href="${wa()}" class="py-2">WhatsApp ${CONFIG.whatsapp.visible}</a>
       <a href="mailto:${CONFIG.correo}" class="py-2">${CONFIG.correo}</a>
     </div>
-    <div class="flex flex-col gap-2"><strong>${t.contacto.siguenos}</strong><span class="flex gap-2.5">${redes()}</span></div>
   </div>
   <iframe src="https://www.google.com/maps?q=${lugar}&amp;hl=${t.idioma}&amp;z=17&amp;output=embed" title="${t.contacto.tituloMapa}" loading="lazy" allowfullscreen class="block h-full min-h-[440px] w-full rounded-[18px] border-3 border-tinta"></iframe>
 </div>`);

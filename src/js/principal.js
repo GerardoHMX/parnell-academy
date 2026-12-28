@@ -1,4 +1,5 @@
 import './compartir.js';
+import * as contacto from './contacto.js';
 import * as listas from './listas.js';
 
 // Menú del móvil: se cierra al elegir una sección, con Escape o al pulsar fuera.
@@ -11,43 +12,36 @@ document.addEventListener('keydown', (e) => e.key === 'Escape' && cierra());
 const ingles = document.querySelector('[data-no-encontrada="es"]') && location.pathname.includes('/en/') && document.querySelector('a[lang="en"]');
 if (ingles) location.replace(ingles.href);
 
+// La hoja de Google trae los contactos de todas las páginas y las listas de la portada.
+const { enlaceGoogle, contacto: respaldo } = JSON.parse(document.getElementById('ajustes').textContent);
+let medios = respaldo;
 const textos = document.getElementById('textos');
-if (textos) portada(JSON.parse(textos.textContent));
+const pintaListas = textos && portada(JSON.parse(textos.textContent));
+
+const pinta = (d) => {
+  const nuevos = contacto.lee(d.contacto, respaldo);
+  contacto.pinta(medios, nuevos);
+  medios = nuevos;
+  pintaListas?.(d);
+};
+if (enlaceGoogle) {
+  const CLAVE = 'parnell-datos';
+  try {
+    const guardado = localStorage.getItem(CLAVE);
+    if (guardado) pinta(JSON.parse(guardado));
+  } catch { /* sin almacenamiento: se sigue con lo que trae la página */ }
+  fetch(enlaceGoogle)
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((d) => {
+      if (!Array.isArray(d.precios)) throw new Error('respuesta inesperada');
+      pinta(d);
+      try { localStorage.setItem(CLAVE, JSON.stringify(d)); } catch { /* igual que arriba */ }
+    })
+    .catch((e) => console.warn('Hoja de Google no disponible; se muestran los últimos datos.', e));
+}
 
 function portada(t) {
   const $ = (s) => document.querySelector(s);
-
-  // Horarios, fechas y precios de la hoja de Google
-  const pinta = (d) => {
-    const pon = (nombre, html) => ($(`[data-lista="${nombre}"]`).innerHTML = html);
-    if (d.horarios) pon('horarios', listas.horarios(d.horarios, t));
-    if (d.fechas) {
-      pon('matr', listas.fechas(d.fechas, 'matr', t));
-      pon('exam', listas.fechas(d.fechas, 'exam', t));
-      pon('titulos', listas.titulos(d.fechas, t));
-    }
-    if (d.precios?.length) {
-      pon('grupo', listas.preciosGrupo(d.precios, t));
-      pon('sueltos', listas.preciosSueltos(d.precios, t));
-      pon('ahorro', listas.ahorro(d.precios, t));
-    }
-    document.querySelectorAll('[data-ejemplo]').forEach((e) => e.remove());
-  };
-  if (t.enlaceGoogle) {
-    const CLAVE = 'parnell-datos';
-    try {
-      const guardado = localStorage.getItem(CLAVE);
-      if (guardado) pinta(JSON.parse(guardado));
-    } catch { /* sin almacenamiento: se sigue con lo que trae la página */ }
-    fetch(t.enlaceGoogle)
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((d) => {
-        if (!Array.isArray(d.precios)) throw new Error('respuesta inesperada');
-        pinta(d);
-        try { localStorage.setItem(CLAVE, JSON.stringify(d)); } catch { /* igual que arriba */ }
-      })
-      .catch((e) => console.warn('Hoja de Google no disponible; se muestran los últimos datos.', e));
-  }
 
   // «Pedir plaza» y el botón de las fechas rellenan el formulario.
   const f = $('[data-formulario]');
@@ -68,18 +62,18 @@ function portada(t) {
   ['#inicio', '#formulario', '.pie'].forEach((s) => vigia.observe($(s)));
 
   // Basta con el teléfono o el correo
-  const contacto = () => f.telefono.setCustomValidity(f.telefono.value.trim() || f.correo.value.trim() ? '' : f.telefono.dataset.falta);
-  f.addEventListener('input', contacto);
-  contacto();
+  const revisa = () => f.telefono.setCustomValidity(f.telefono.value.trim() || f.correo.value.trim() ? '' : f.telefono.dataset.falta);
+  f.addEventListener('input', revisa);
+  revisa();
 
   // Formulario
   const estado = $('[data-estado]');
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const { acepto, ...datos } = Object.fromEntries(new FormData(f));
-    if (!t.enlaceGoogle) {
+    if (!enlaceGoogle) {
       const cuerpo = [datos.motivo, datos.nombre, datos.telefono, datos.correo, datos.interes, datos.mensaje].filter(Boolean).join('\n');
-      location.href = `mailto:${t.correo}?subject=${encodeURIComponent(t.asunto)}&body=${encodeURIComponent(cuerpo)}`;
+      location.href = `mailto:${medios.correo}?subject=${encodeURIComponent(t.asunto)}&body=${encodeURIComponent(cuerpo)}`;
       estado.textContent = t.porCorreo;
       return;
     }
@@ -88,15 +82,32 @@ function portada(t) {
     estado.textContent = t.enviando;
     try {
       // Sin cabecera JSON: así el navegador no hace la consulta previa que Google no admite.
-      const r = await fetch(t.enlaceGoogle, { method: 'POST', body: JSON.stringify({ ...datos, idioma: t.idioma }) });
+      const r = await fetch(enlaceGoogle, { method: 'POST', body: JSON.stringify({ ...datos, idioma: t.idioma }) });
       if (!(await r.json()).ok) throw new Error('rechazado');
       f.reset();
-      contacto();
+      revisa();
       estado.textContent = t.enviado;
     } catch {
-      estado.textContent = t.error;
+      estado.textContent = t.error.replace('{whatsapp}', medios.whatsapp.visible).replace('{telefono}', medios.telefono.visible);
     } finally {
       boton.disabled = false;
     }
   });
+
+  // Horarios, fechas y precios de la hoja de Google
+  return (d) => {
+    const pon = (nombre, html) => ($(`[data-lista="${nombre}"]`).innerHTML = html);
+    if (d.horarios) pon('horarios', listas.horarios(d.horarios, t));
+    if (d.fechas) {
+      pon('matr', listas.fechas(d.fechas, 'matr', t));
+      pon('exam', listas.fechas(d.fechas, 'exam', t));
+      pon('titulos', listas.titulos(d.fechas, t));
+    }
+    if (d.precios?.length) {
+      pon('grupo', listas.preciosGrupo(d.precios, t));
+      pon('sueltos', listas.preciosSueltos(d.precios, t));
+      pon('ahorro', listas.ahorro(d.precios, t));
+    }
+    document.querySelectorAll('[data-ejemplo]').forEach((e) => e.remove());
+  };
 }
