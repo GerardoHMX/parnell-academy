@@ -181,9 +181,9 @@ export const centro = (t) => seccion({ id: 'centro', antes: 'amarillo', despues:
     <figcaption class="font-bold">${pie}</figcaption></figure></li>`).join('')}</ul>
 </div>`);
 
-export const preguntas = (t) => seccion({ id: 'preguntas', fondo: 'turquesa' }, `<div class="grid gap-7 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
+export const preguntas = (t) => seccion({ id: 'preguntas', fondo: 'turquesa' }, `<div class="flex flex-col gap-7">
   ${h2(t.preguntas.h2)}
-  <div class="flex flex-col gap-9">${t.preguntas.grupos.map(([titulo, lista]) => `<div class="flex flex-col gap-3.5">${h3(titulo)}
+  <div class="grid items-start gap-9 lg:grid-cols-2 lg:gap-16">${t.preguntas.grupos.map(([titulo, lista]) => `<div class="flex flex-col gap-3.5">${h3(titulo)}
     <div class="border-b-2 border-tinta">${lista.map(([p, r]) => `<details class="pregunta border-t-2 border-tinta"><summary>${p}${ico.flecha}</summary><p class="max-w-[34em] pb-4.5">${dato(r, t)}</p></details>`).join('')}</div></div>`).join('')}</div>
 </div>`);
 
