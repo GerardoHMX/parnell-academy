@@ -115,6 +115,12 @@
   .redondo { display: inline-flex; width: 46px; height: 46px; align-items: center; justify-content: center; border-radius: 50%; color: #fff; transition: transform .12s; }
   .redondo:hover { color: #fff; transform: translateY(-2px); }
   .instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+  .fijo { transition: transform .2s, visibility .2s; }
+  .fijo:not([data-visible]) { visibility: hidden; transform: translateY(120%); }
+  .pregunta > summary { display: flex; min-height: 60px; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; font-weight: 700; list-style: none; }
+  .pregunta > summary::-webkit-details-marker { display: none; }
+  .pregunta > summary > svg { transition: transform .12s; transform: rotate(90deg); }
+  .pregunta[open] > summary > svg { transform: rotate(-90deg); }
   .campo { display: block; width: 100%; min-height: 54px; border: 3px solid var(--color-tinta); border-radius: 10px; background: #fff; padding: 10px 14px; font-weight: 400; }
   .regla {
     height: 46px; border: 3px solid var(--color-tinta); border-radius: 4px;
@@ -124,5 +130,5 @@
   .legal h2 { margin-top: 40px; margin-bottom: 10px; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: var(--text-sub); line-height: 1.2; }
   .legal p, .legal ul { margin-bottom: 14px; }
   .legal ul { list-style: disc; padding-left: 24px; }
-  .legal mark { background: var(--color-amarillo); padding: 0 6px; font-weight: 700; }
+  mark { background: var(--color-amarillo); padding: 0 6px; font-weight: 700; }
 }

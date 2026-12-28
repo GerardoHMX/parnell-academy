@@ -19,7 +19,7 @@ Una sola página que presenta la academia y lleva al visitante a escribir por Wh
 - **Horarios, fechas y precios** que la academia actualiza desde una hoja de Google, sin tocar el código. Las fechas pasadas se ocultan solas.
 - **Formulario** único para pedir la prueba de nivel o hacer una consulta.
 - **Niveles** de A1 a C2 explicados en una frase.
-- **Botones para compartir** los cursos, los horarios y cada fecha.
+- **Botones para compartir** los cursos, los horarios y las fechas.
 - **Mapa** de Google en la sección de contacto.
 - **Páginas legales** en los dos idiomas.
 

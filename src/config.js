@@ -14,6 +14,10 @@ export const CONFIG = {
   // Mientras esté vacía, la web usa src/datos.js y el formulario abre el correo del visitante.
   enlaceGoogle: 'https://script.google.com/macros/s/AKfycbyIqG5UcOMeP5Tck_wFW_NsyEfMDBJoEbjddRh4R64L-nEPqUuA7evsydpU8jZ7VQwQ/exec',
 
+  // Fotos reales de la academia: guárdalas en src/img y escribe aquí el nombre, por ejemplo 'aula.webp'.
+  // Vacías, la web muestra un marco con la marca PENDIENTE.
+  fotos: { fachada: '', aula: '', equipo: '' },
+
   // Datos legales. Obligatorios antes de publicar.
   razonSocial: '',
   nif: '',

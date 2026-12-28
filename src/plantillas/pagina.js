@@ -37,7 +37,7 @@ const pie = (t) => `<footer class="pie bg-magenta text-white">
   </div>
   <div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-10 gap-y-4.5 px-6 pb-10">
     <div class="flex flex-wrap gap-x-7 gap-y-1">${Object.values(t.legal).map(([n, r]) => `<a href="${r}" class="py-2">${n}</a>`).join('')}</div>
-    ${compartir(t.pie.comparte, t.pie.mensaje, t, '', 'ring-2 ring-white')}
+    ${compartir(t.pie.comparte, t.pie.mensaje, t, '', 'ring-2 ring-white', true)}
   </div>
 </footer>`;
 

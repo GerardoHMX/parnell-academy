@@ -37,7 +37,7 @@ for (const c of ['img', 'fuentes', 'js']) cpSync(`src/${c}`, join(SALIDA, c), { 
 execFileSync('node_modules/.bin/tailwindcss', ['-i', 'src/css/estilos.css', '-o', `${SALIDA}/estilos.css`, '--minify'], { stdio: ['ignore', 'ignore', 'inherit'] });
 if (carpeta) writeFileSync(`${SALIDA}/estilos.css`, readFileSync(`${SALIDA}/estilos.css`, 'utf8').replace(/url\((["']?)\/fuentes/g, `url($1${carpeta}/fuentes`));
 
-const ORDEN = [s.portada, s.cursos, s.metodo, s.deberes, s.horarios, s.precios, s.fechas, s.niveles, s.formulario, s.nosotros, s.contacto];
+const ORDEN = [s.portada, s.cursos, s.metodo, s.deberes, s.horarios, s.precios, s.fechas, s.niveles, s.opiniones, s.formulario, s.nosotros, s.centro, s.preguntas, s.contacto, s.fijo];
 // Páginas legales: el texto y, al lado, la profesora en una tarjeta que acompaña al bajar. En el móvil va bajo el título.
 const DIBUJO = {
   aviso: ['corrige', 'bg-amarillo-claro', 'w-[210px] lg:w-[290px]'],
@@ -57,9 +57,15 @@ for (const t of [es, en]) {
   }
 }
 
-const n = es.noEncontrada;
-guarda('404.html', pagina(es, { titulo: `${n.titulo} | ${CONFIG.nombre}`, rutas: INICIO, indexar: false, version },
-  `<div class="mx-auto flex max-w-[760px] flex-col items-start gap-6 px-6 pt-8 pb-16">${profesora('duda', 'w-[235px]', true)}<h1 class="font-titulo text-titulo">${n.h1}</h1><p>${n.texto}</p>${boton('/', n.volver, '', 'bg-amarillo')}</div>`));
+// Direcciones que ya no existen: en lugar de un error, una invitación a conocer la web nueva.
+const NO_ENCONTRADA = { es: '/404.html', en: '/en/404.html' };
+for (const t of [es, en]) {
+  const n = t.noEncontrada;
+  guarda(NO_ENCONTRADA[t.idioma], pagina(t, { titulo: `${n.titulo} | ${CONFIG.nombre}`, rutas: NO_ENCONTRADA, indexar: false, version },
+    `<div data-no-encontrada="${t.idioma}" class="mx-auto grid max-w-[1000px] items-center gap-x-16 gap-y-8 px-6 py-12 md:grid-cols-[minmax(0,1fr)_auto]">
+<div class="flex flex-col items-start gap-6"><h1 class="font-titulo text-portada">${n.h1}</h1><p class="max-w-[30em]">${n.texto}</p>${boton(INICIO[t.idioma], n.volver, '', 'bg-amarillo')}</div>
+<div class="flex justify-center rounded-2xl border-3 border-tinta bg-turquesa-claro px-12 pt-8">${profesora('saluda', 'w-[110px] md:w-[140px]', true)}</div></div>`));
+}
 
 guarda('robots.txt', previa ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${CONFIG.web}/sitemap.xml\n`);
 guarda('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.values(INICIO).map((r) => `  <url><loc>${CONFIG.web}${r}</loc></url>`).join('\n')}\n</urlset>\n`);
@@ -67,10 +73,18 @@ guarda('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="ht
 // Redirecciones para los dos tipos de hosting más comunes: Apache/Plesk y Netlify/Cloudflare Pages
 const antiguas = Object.entries(REDIRECCIONES);
 guarda('.htaccess', `ErrorDocument 404 /404.html\nRewriteEngine On\n${antiguas.map(([a, b]) => `RewriteRule ^${a.slice(1, -1)}/?$ ${b} [R=301,L,NE]`).join('\n')}\n`);
-guarda('_redirects', `${antiguas.map(([a, b]) => `${a} ${b} 301`).join('\n')}\n`);
+guarda('en/.htaccess', 'ErrorDocument 404 /en/404.html\n');
+guarda('_redirects', `${antiguas.map(([a, b]) => `${a} ${b} 301`).join('\n')}\n/en/* /en/404.html 404\n`);
 
 const avisos = previa ? [`vista previa para ${url}, oculta a los buscadores.`] : [];
 if (!CONFIG.enlaceGoogle) avisos.push('Hoja de Google sin conectar: se usan los datos de src/datos.js y el formulario abre el correo.');
 if (!CONFIG.razonSocial || !CONFIG.nif) avisos.push('Faltan la razón social y el NIF en las páginas legales.');
+const faltan = [
+  !es.opiniones.lista.length && 'opiniones',
+  Object.values(CONFIG.fotos).some((f) => !f) && 'fotos del centro',
+  es.formulario.prueba.some(([, v]) => v === null) && 'detalles de la prueba de nivel',
+  es.preguntas.grupos.some(([, lista]) => lista.some(([, r]) => r === null)) && 'respuestas de preguntas frecuentes',
+].filter(Boolean);
+if (faltan.length) avisos.push(`Falta información de la academia: ${faltan.join(', ')}. Lista en docs/pendientes.md.`);
 console.log(`Sitio generado en ${SALIDA}/`);
 avisos.forEach((a) => console.log(`  Pendiente: ${a}`));

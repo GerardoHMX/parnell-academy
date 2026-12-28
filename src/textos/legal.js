@@ -28,14 +28,14 @@ export const LEGAL = {
   privacidad: {
     rutas: { es: '/privacidad/', en: '/en/privacy/' },
     es: ['Política de privacidad', `<h2>Responsable de tus datos</h2>${titularEs}
-<h2>Qué datos pedimos y para qué</h2><p>En el formulario pedimos tu nombre, tu teléfono, el curso que te interesa y, si quieres, un mensaje. Los usamos solo para responderte y, si lo pides, para organizar tu prueba de nivel. No enviamos publicidad.</p>
+<h2>Qué datos pedimos y para qué</h2><p>En el formulario pedimos tu nombre, tu teléfono o tu correo, el curso que te interesa y, si quieres, un mensaje. Los usamos solo para responderte y, si lo pides, para organizar tu prueba de nivel. No enviamos publicidad.</p>
 <h2>Base legal</h2><p>Tu consentimiento, que das al marcar la casilla del formulario. Puedes retirarlo cuando quieras escribiendo a ${correo}.</p>
 <h2>Menores de edad</h2><p>Si la consulta es para un menor de 14 años, el formulario debe rellenarlo su madre, su padre o su tutor. No incluyas en el mensaje datos de salud ni informes escolares; es mejor hablarlo en persona.</p>
 <h2>Quién más puede tratar los datos</h2><p>El formulario se envía a través de los servicios de Google, que nos hace llegar tu consulta por correo electrónico. Google puede tratar datos fuera del Espacio Económico Europeo con las garantías que prevé la normativa. No vendemos ni cedemos tus datos a nadie más, salvo obligación legal.</p>
 <h2>Cuánto tiempo los guardamos</h2><p>${'<mark>PENDIENTE DE CONFIRMAR:</mark>'} un máximo de 12 meses desde el último contacto si no llegas a matricularte.</p>
 <h2>Tus derechos</h2><p>Puedes pedir acceder a tus datos, corregirlos, borrarlos, limitar su uso, oponerte a él o llevártelos a otro sitio. Escríbenos a ${correo}. Si crees que no lo hemos hecho bien, puedes reclamar ante la Agencia Española de Protección de Datos (${aepd}).</p>`],
     en: ['Privacy policy', `<h2>Who is responsible for your data</h2>${titularEn}
-<h2>What we ask for and why</h2><p>The form asks for your name, your phone number, the course you are interested in and, if you like, a message. We only use this to reply to you and, if you ask for it, to arrange your level test. We do not send advertising.</p>
+<h2>What we ask for and why</h2><p>The form asks for your name, your phone number or your email, the course you are interested in and, if you like, a message. We only use this to reply to you and, if you ask for it, to arrange your level test. We do not send advertising.</p>
 <h2>Legal basis</h2><p>Your consent, which you give by ticking the box on the form. You can withdraw it at any time by writing to ${correo}.</p>
 <h2>Children</h2><p>If the enquiry is for a child under 14, a parent or guardian must fill in the form. Please do not include health details or school reports in the message; it is better to discuss those in person.</p>
 <h2>Who else may handle the data</h2><p>The form is sent through Google’s services, which deliver your enquiry to us by email. Google may process data outside the European Economic Area with the safeguards required by law. We do not sell or pass on your data to anyone else, unless the law requires it.</p>

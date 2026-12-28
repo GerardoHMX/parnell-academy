@@ -13,6 +13,6 @@ createServer(async (req, res) => {
     const cuerpo = await readFile(archivo);
     res.writeHead(200, { 'Content-Type': TIPOS[extname(archivo)] ?? 'application/octet-stream' }).end(cuerpo);
   } catch {
-    res.writeHead(404, { 'Content-Type': TIPOS['.html'] }).end(await readFile('dist/404.html'));
+    res.writeHead(404, { 'Content-Type': TIPOS['.html'] }).end(await readFile(ruta.startsWith('/en/') ? 'dist/en/404.html' : 'dist/404.html').catch(() => 'Generando el sitio. Recarga en unos segundos.'));
   }
 }).listen(puerto, '127.0.0.1', () => console.log(`Abre http://localhost:${puerto}`));

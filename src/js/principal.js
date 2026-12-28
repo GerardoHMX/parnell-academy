@@ -7,6 +7,10 @@ const cierra = () => menus.forEach((m) => (m.open = false));
 document.addEventListener('click', (e) => menus.forEach((m) => (!m.contains(e.target) || e.target.closest('a, [data-fondo]')) && (m.open = false)));
 document.addEventListener('keydown', (e) => e.key === 'Escape' && cierra());
 
+// Si el servidor solo tiene una página 404, las direcciones de /en/ pasan a la versión en inglés.
+const ingles = document.querySelector('[data-no-encontrada="es"]') && location.pathname.includes('/en/') && document.querySelector('a[lang="en"]');
+if (ingles) location.replace(ingles.href);
+
 const textos = document.getElementById('textos');
 if (textos) portada(JSON.parse(textos.textContent));
 
@@ -44,7 +48,7 @@ function portada(t) {
       .catch((e) => console.warn('Hoja de Google no disponible; se muestran los últimos datos.', e));
   }
 
-  // «Reservar», «Prepararlo» y «Pedir plaza» rellenan el formulario.
+  // «Pedir plaza» y el botón de las fechas rellenan el formulario.
   const f = $('[data-formulario]');
   document.addEventListener('click', (e) => {
     const interes = e.target.closest('[data-interes]');
@@ -54,13 +58,26 @@ function portada(t) {
     }
   });
 
+  // Botones fijos: visibles salvo mientras se ven la portada, el formulario o el pie.
+  const enPantalla = new Set();
+  const vigia = new IntersectionObserver((cambios) => {
+    cambios.forEach((c) => (c.isIntersecting ? enPantalla.add(c.target) : enPantalla.delete(c.target)));
+    $('[data-fijo]').toggleAttribute('data-visible', !enPantalla.size);
+  });
+  ['#inicio', '#formulario', '.pie'].forEach((s) => vigia.observe($(s)));
+
+  // Basta con el teléfono o el correo
+  const contacto = () => f.telefono.setCustomValidity(f.telefono.value.trim() || f.correo.value.trim() ? '' : f.telefono.dataset.falta);
+  f.addEventListener('input', contacto);
+  contacto();
+
   // Formulario
   const estado = $('[data-estado]');
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const { acepto, ...datos } = Object.fromEntries(new FormData(f));
     if (!t.enlaceGoogle) {
-      const cuerpo = [datos.motivo, datos.nombre, datos.telefono, datos.interes, datos.mensaje].filter(Boolean).join('\n');
+      const cuerpo = [datos.motivo, datos.nombre, datos.telefono, datos.correo, datos.interes, datos.mensaje].filter(Boolean).join('\n');
       location.href = `mailto:${t.correo}?subject=${encodeURIComponent(t.asunto)}&body=${encodeURIComponent(cuerpo)}`;
       estado.textContent = t.porCorreo;
       return;
@@ -73,6 +90,7 @@ function portada(t) {
       const r = await fetch(t.enlaceGoogle, { method: 'POST', body: JSON.stringify({ ...datos, idioma: t.idioma }) });
       if (!(await r.json()).ok) throw new Error('rechazado');
       f.reset();
+      contacto();
       estado.textContent = t.enviado;
     } catch {
       estado.textContent = t.error;

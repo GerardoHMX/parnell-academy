@@ -1,6 +1,5 @@
 // Horarios, fechas y precios. Lo usan la construcción del sitio y el navegador,
 // así lo que llega de la hoja de Google se ve igual que lo que ya venía en la página.
-import { compartir } from './iconos.js';
 
 export const esc = (v) =>
   String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -68,17 +67,11 @@ export function fechas(lista, tipo, t, hoy = new Date()) {
       const corta = `${d.getDate()} ${d.toLocaleDateString(region, { month: 'short' }).replace('.', '')}`;
       const titulo = segun(f.titulo, f.tituloEn, t.idioma);
       const detalle = segun(f.detalle, f.detalleEn, t.idioma);
-      const matricula = tipo === 'matr';
-      const linea = matricula ? `${t.empieza.replace('{dia}', d.toLocaleDateString(region, { weekday: 'long' }))} ${detalle}` : detalle;
-      const mensaje = `${titulo}, ${corta}`;
-      return `<li class="grid grid-cols-[88px_minmax(0,1fr)] items-start gap-x-4.5 gap-y-1.5 border-t-3 border-tinta py-4 lg:grid-cols-[84px_minmax(0,1fr)_118px_224px] lg:items-center lg:gap-x-5">
+      const linea = tipo === 'matr' ? `${t.empieza.replace('{dia}', d.toLocaleDateString(region, { weekday: 'long' }))} ${detalle}` : detalle;
+      return `<li class="grid grid-cols-[88px_minmax(0,1fr)] items-start gap-x-4.5 gap-y-1.5 border-t-3 border-tinta py-4 lg:grid-cols-[84px_minmax(0,1fr)_auto] lg:items-center lg:gap-x-5">
   <time datetime="${esc(f.fecha)}" class="font-titulo text-sub whitespace-nowrap">${esc(corta)}</time>
   <span class="leading-normal"><strong>${esc(titulo)}</strong><br>${esc(linea)}</span>
   <span class="col-start-2 justify-self-start rounded-full border-2 border-tinta px-3.5 py-1 font-bold lg:col-start-auto ${/online/i.test(f.etiqueta) ? 'bg-turquesa' : 'bg-white'}">${esc(traduce(f.etiqueta, t.idioma))}</span>
-  <span class="col-start-2 flex gap-5 lg:col-start-auto lg:justify-between">
-    <a href="#formulario" data-interes="${esc(mensaje)}" class="${enlace}">${matricula ? t.reservar : t.prepararlo}</a>
-    <a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`${mensaje}. Parnell Academy, La Cala de Mijas: ${t.web}#fechas`)}" data-compartir="${esc(`${mensaje}. Parnell Academy, La Cala de Mijas:`)}" data-url="${esc(t.web)}#fechas" aria-label="${esc(`${t.compartir}: ${titulo}`)}" class="${enlace} gap-1.5">${compartir}${t.compartir}</a>
-  </span>
 </li>`;
     })
     .join('');

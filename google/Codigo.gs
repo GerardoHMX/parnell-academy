@@ -94,7 +94,11 @@ function doPost(e) {
     const t = function (v, max) { return String(v || '').trim().slice(0, max); };
     const nombre = t(d.nombre, 80).replace(/[\r\n]+/g, ' ');
     const telefono = t(d.telefono, 25);
-    if (!nombre || !/^[0-9+()\s.\-]{9,25}$/.test(telefono)) return json({ ok: false });
+    const correo = t(d.correo, 120);
+    // Hace falta el nombre y, al menos, un teléfono o un correo válidos
+    if (!nombre || (!telefono && !correo)) return json({ ok: false });
+    if (telefono && !/^[0-9+()\s.\-]{9,25}$/.test(telefono)) return json({ ok: false });
+    if (correo && !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(correo)) return json({ ok: false });
 
     const cache = CacheService.getScriptCache();
     const clave = 'envios-' + Math.floor(Date.now() / 3600000);
@@ -102,21 +106,24 @@ function doPost(e) {
     if (enviados >= MAXIMO_POR_HORA) return json({ ok: false });
     cache.put(clave, String(enviados + 1), 3600);
 
-    MailApp.sendEmail({
+    const mensaje = {
       to: CORREO,
       name: 'Web de Parnell Academy',
       subject: 'Web: ' + (t(d.motivo, 60).replace(/[\r\n]+/g, ' ') || 'Consulta') + ' (' + nombre + ')',
       body: [
         'Nombre: ' + nombre,
-        'Teléfono: ' + telefono,
-        'WhatsApp: https://wa.me/' + telefono.replace(/\D/g, '').replace(/^00/, '').replace(/^([6789]\d{8})$/, '34$1'),
+        'Teléfono: ' + (telefono || '(no lo ha dejado)'),
+        'Correo: ' + (correo || '(no lo ha dejado)'),
+        !telefono ? null : 'WhatsApp: https://wa.me/' + telefono.replace(/\D/g, '').replace(/^00/, '').replace(/^([6789]\d{8})$/, '34$1'),
         'Necesita: ' + t(d.motivo, 60),
         'Le interesa: ' + t(d.interes, 60),
         'Idioma de la web: ' + (d.idioma === 'en' ? 'inglés' : 'español'),
         '',
         t(d.mensaje, 1500) || '(sin mensaje)',
-      ].join('\n'),
-    });
+      ].filter(function (linea) { return linea !== null; }).join('\n'),
+    };
+    if (correo) mensaje.replyTo = correo; // al responder, le llega a quien ha escrito
+    MailApp.sendEmail(mensaje);
     return json({ ok: true });
   } catch (error) {
     console.error(error);

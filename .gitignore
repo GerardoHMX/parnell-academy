@@ -8,3 +8,6 @@ templates/
 
 # Proyectos editables de video: solo en local
 /videos/
+
+# Archivos temporales de Excel
+~$*
