@@ -42,6 +42,11 @@ Los que se ven ahora son inventados. Se cambian en la hoja de Google.
 - [ ] Foto del equipo
 - [ ] Permiso de las personas que salgan. Si aparecen menores, el de sus padres o tutores; mejor sin menores
 
+### Etapas
+- [ ] ¿Dais apoyo en bachillerato y preparáis la selectividad?
+- [ ] ¿Qué parte de los alumnos hay en primaria, ESO, bachillerato, universidad y adultos?
+- [ ] Confirmar los textos nuevos de la portada y de las tres etapas
+
 ### Prueba de nivel
 - [ ] ¿Es gratis? Si no, ¿cuánto cuesta?
 - [ ] ¿Cuánto dura?
@@ -65,5 +70,5 @@ Los que se ven ahora son inventados. Se cambian en la hoja de Google.
 | Datos legales | `src/config.js` |
 | Horarios y fechas | Hoja de Google |
 | Fotos | Archivo en `src/img` y nombre en `src/config.js` |
-| Opiniones, prueba de nivel, preguntas y horario de atención | `src/textos/es.js` y `src/textos/en.js` |
+| Bachillerato, opiniones, prueba de nivel, preguntas y horario de atención | `src/textos/es.js` y `src/textos/en.js` |
 | Conservación de datos | `src/textos/legal.js` |

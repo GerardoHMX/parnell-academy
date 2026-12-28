@@ -36,9 +36,11 @@ Podéis contestar a este correo, debajo de cada pregunta. Lo más urgente son lo
 - La entrada es accesible para personas con movilidad reducida. ¿Cómo se sube a la primera planta?:
 - ¿Qué horario de atención tenéis en julio y agosto?:
 
-### 4. Prueba de nivel
+### 4. Edades y prueba de nivel
 
-- ¿Es gratis? Si no, ¿cuánto cuesta?:
+- ¿Dais apoyo en bachillerato y preparáis la selectividad?:
+- Más o menos, ¿qué parte de vuestros alumnos está en primaria, ESO, bachillerato, universidad o son adultos?:
+- ¿La prueba de nivel es gratis? Si no, ¿cuánto cuesta?:
 - ¿Cuánto dura?:
 - ¿Se hace en el centro, online o de las dos formas?:
 
